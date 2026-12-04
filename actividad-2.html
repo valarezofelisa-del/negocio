@@ -3,97 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creación y optimización de publicidad | MI OPERACIÓN</title>
-<link rel="stylesheet" href="assets/style.css">
+<title>Creación y optimización de publicidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<div class="ph"><div class="wrap">
-  <div class="kicker">Prioridad 2 · Actividad 2 de 5</div>
-  <h1 id="ttl"></h1>
-  <p class="lead" id="desc"></p>
+<div class="ph"><div class="wrap" style="display:flex;gap:clamp(16px,4vw,34px);align-items:flex-start">
+  <div class="big" style="font-size:clamp(54px,11vw,118px);font-weight:800;line-height:.8;letter-spacing:-.06em;color:var(--tx3);opacity:.45;flex:none;margin-top:6px">2</div>
+  <div>
+    <p class="eyebrow">Prioridad 2 de 5</p>
+    <h1 id="ttl"></h1>
+    <p class="lead" id="desc"></p>
+  </div>
 </div></div>
 
 <section>
   <div class="wrap">
-    <h2>Cómo va esta actividad</h2>
-    <p class="sub">Marco cada tarea que se está haciendo correctamente. Este porcentaje alimenta el medidor del inicio.</p>
-    <div class="panel" style="grid-template-columns:150px 1fr">
-      <div class="gauge" style="width:140px;height:140px">
-        <svg width="140" height="140" viewBox="0 0 140 140">
-          <circle cx="70" cy="70" r="60" fill="none" stroke="#1d2635" stroke-width="12" opacity=".5"/>
-          <circle id="ring" cx="70" cy="70" r="60" fill="none" stroke="#36d399" stroke-width="12"
-            stroke-linecap="round" style="transition:stroke-dashoffset .5s ease,stroke .5s ease"/>
-        </svg>
-        <div class="val"><b id="pct" style="font-size:30px">0%</b><span>Actividad</span></div>
+    <div class="console">
+      <div class="readout">
+        <div class="big" id="pct">0%</div>
+        <div class="cap"><b id="estado">Sin marcar</b><span id="cuenta"></span></div>
       </div>
-      <div>
-        <h3 style="margin-bottom:6px">La pregunta que tengo que responder aquí</h3>
-        <p class="sub" style="margin:0" id="preg"></p>
-      </div>
+      <div id="seg"></div>
+      <p style="margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--tx2);font-size:15px;max-width:62ch">
+        <b style="color:var(--tx);font-weight:650">La pregunta de esta área.</b> <span id="preg"></span>
+      </p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Sistema general de la actividad</h2>
-    <p class="sub">Los 6 elementos que tengo que analizar de esta actividad completa. Abajo puedo ir agregando cables de contexto con lo que vaya descubriendo.</p>
+    <h2>Sistema de la actividad</h2>
+    <p class="sub">Los seis elementos que hay que analizar de esta actividad completa. El punto verde marca los que ya respondí.</p>
     <div id="general"></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Tareas y su sistema</h2>
-    <p class="sub">Cada tarea tiene su propio sistema desplegable, con los mismos 6 elementos. Así analizo tarea por tarea sin cargar la página.</p>
+    <h2>Tareas</h2>
+    <p class="sub">Marco la que se está haciendo bien. Cada una abre su propio sistema con los mismos seis elementos.</p>
     <div id="tareas"></div>
   </div>
 </section>
 
-<footer><div class="wrap"><a href="index.html">← Volver al inicio</a> · <a href="analisis.html">Cómo hacer el análisis →</a></div></footer>
+<div class="wrap" id="pn"></div>
+<footer><div class="wrap"><a href="analisis.html">Cómo se hace el análisis</a></div></footer>
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 navbar("actividad-2.html");
 var A=ACTS[1];
-document.title=A.t+" | MI OPERACIÓN";
+document.title=A.t;
 document.getElementById("ttl").textContent=A.t;
 document.getElementById("desc").textContent=A.d;
 document.getElementById("preg").textContent=A.preg;
+document.getElementById("seg").innerHTML=segsHTML(24);
+document.getElementById("general").innerHTML=sysHTML(A.id+".general","Sistema general");
 
-document.getElementById("general").innerHTML=sysHTML(A.id+".general","SISTEMA GENERAL · los 6 elementos",true);
-
+var CHK='<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.6 8.8 10 3.4" stroke="#06140d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var box=document.getElementById("tareas");
 A.tasks.forEach(function(t,i){
   var k=A.id+"-"+i, on=!!S.tasks[k];
   box.insertAdjacentHTML("beforeend",
-    '<div class="task'+(on?" done":"")+'" data-k="'+k+'">'+
-      '<label class="tl"><input type="checkbox" '+(on?"checked":"")+'><span>'+esc(t)+'</span></label>'+
-      sysHTML(A.id+".t"+i,"SISTEMA de esta tarea",false)+
+    '<div class="task'+(on?" done":"")+'" data-k="'+k+'" data-i="'+i+'">'+
+      '<label class="tl"><input type="checkbox" '+(on?"checked":"")+'>'+
+        '<span class="box">'+CHK+'</span><span class="tt">'+esc(t)+'</span>'+
+        '<button type="button" class="exp" data-exp="'+i+'">Sistema</button></label>'+
+      '<div class="sysw">'+sysHTML(A.id+".t"+i,"Sistema de la tarea")+'</div>'+
     '</div>');
 });
 
-function render(){
-  var r=actPct(A), C=2*Math.PI*60, ring=document.getElementById("ring");
-  ring.setAttribute("stroke-dasharray",C);
-  ring.setAttribute("stroke-dashoffset",C*(1-r.p/100));
-  ring.setAttribute("stroke",color(r.p));
+function render(anim){
+  var r=actPct(A);
   var el=document.getElementById("pct");
   el.textContent=r.p+"%"; el.style.color=color(r.p);
+  fillSegs(document.getElementById("seg").firstChild,r.p,anim?16:0);
+  document.getElementById("cuenta").textContent=r.d+" de "+r.n+" tareas marcadas";
+  var e2=document.getElementById("estado");
+  e2.textContent = r.p===0?"Sin marcar" : r.p<50?"Se está dejando caer" : r.p<100?"Va, con huecos" : "Al día";
 }
-render();
+requestAnimationFrame(function(){ render(true); });
 
+document.addEventListener("click",function(e){
+  var ex=e.target.closest("[data-exp]");
+  if(ex){
+    e.preventDefault();
+    var d=ex.closest(".task");
+    var ab=d.classList.toggle("open");
+    ex.textContent=ab?"Cerrar":"Sistema";
+  }
+});
 document.addEventListener("change",function(e){
   if(e.target.type!=="checkbox") return;
   var d=e.target.closest(".task"); if(!d) return;
   S.tasks[d.dataset.k]=e.target.checked?1:0;
   d.classList.toggle("done",e.target.checked);
-  save(); render();
+  save(); render(false);
 });
 
 wireSystems();
+document.getElementById("pn").innerHTML=pagenav(
+  2>1?{h:"actividad-"+(2-1)+".html",n:ACTS[1-1>=0?1-1:0].t}:{h:"index.html",n:"Inicio"},
+  2<5?{h:"actividad-"+(2+1)+".html",n:ACTS[1+1<=4?1+1:4].t}:{h:"analisis.html",n:"Análisis"});
 </script>
 </body>
 </html>

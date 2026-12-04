@@ -3,115 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI OPERACIÓN</title>
-<link rel="stylesheet" href="assets/style.css">
+<title>Mi operación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <div class="ph"><div class="wrap">
-  <div class="kicker">Panel de control</div>
-  <h1>MI OPERACIÓN</h1>
-  <p class="lead">Las 5 actividades que sostienen el negocio, en orden de prioridad. Cada una tiene su propia página con sus tareas y su sistema. Aquí veo cómo va todo junto.</p>
+  <p class="eyebrow">Panel de control del negocio</p>
+  <h1>Mi operación</h1>
+  <p class="lead">Cinco actividades sostienen todo. Aquí veo cuáles se están haciendo y cuáles se están dejando caer, antes de decidir qué cortar, qué arreglar y qué escalar.</p>
 </div></div>
 
 <section>
   <div class="wrap">
-    <h2>Salud de la operación</h2>
-    <p class="sub">Este 100% abarca las cinco actividades. Sube cuando marco que cada tarea se está haciendo correctamente, y baja cuando algo se está dejando de hacer.</p>
-    <div class="panel">
-      <div class="gauge">
-        <svg width="200" height="200" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="86" fill="none" stroke="#1d2635" stroke-width="16" opacity=".5"/>
-          <circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="#36d399" stroke-width="16"
-            stroke-linecap="round" style="transition:stroke-dashoffset .5s ease,stroke .5s ease"/>
-        </svg>
-        <div class="val"><b id="pctAll">0%</b><span>Operación</span></div>
+    <div class="console">
+      <div class="readout">
+        <div class="big" id="pctAll">0%</div>
+        <div class="cap"><b id="estado">Sin marcar</b><span id="detalle">Marca las tareas dentro de cada actividad</span></div>
       </div>
-      <div class="bars" id="bars"></div>
+      <div id="segAll"></div>
+
+      <div class="channels" id="channels"></div>
     </div>
-    <p class="hint" style="margin-top:16px">Todo se guarda en este navegador. <button class="btn ghost" id="reset">Reiniciar todo</button></p>
+    <p class="hint" style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      Se guarda en este navegador.
+      <button class="btn ghost" id="reset">Reiniciar todo</button>
+    </p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Las 5 actividades</h2>
-    <p class="sub">En orden de prioridad. Entro a cada una para ver sus tareas y su sistema.</p>
-    <div class="grid g3" id="cards"></div>
+    <h2>Las cinco actividades</h2>
+    <p class="sub">Están en orden de prioridad. Cada una tiene su página con sus tareas y su sistema.</p>
+    <div class="tiles" id="tiles"></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>El proceso que estoy haciendo</h2>
-    <p class="sub">Toco el paso en el que voy. Los anteriores quedan cerrados y el actual se marca.</p>
-    <div class="steps" id="steps"></div>
-    <p class="hint" id="pasoTxt" style="margin-top:14px"></p>
+    <h2>Dónde voy en el proceso</h2>
+    <p class="sub">Cinco pasos en orden. Toco el que estoy haciendo ahora.</p>
+    <div class="seq" id="seq"></div>
+    <p class="hint" id="pasoTxt" style="margin-top:18px;margin-left:30px"></p>
   </div>
 </section>
 
-<footer><div class="wrap">Mi operación. La reviso antes de decidir qué cortar, qué arreglar y qué escalar.</div></footer>
+<footer><div class="wrap">Reviso este panel antes de tomar cualquier decisión grande.</div></footer>
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 navbar("index.html");
 
-var bars=document.getElementById("bars"), cards=document.getElementById("cards");
+document.getElementById("segAll").innerHTML=segsHTML(32);
+var ch=document.getElementById("channels"), tiles=document.getElementById("tiles");
 ACTS.forEach(function(a){
   var h="actividad-"+a.pr+".html";
-  bars.insertAdjacentHTML("beforeend",
-    '<div class="bar"><b><a href="'+h+'" style="color:inherit">'+a.pr+'. '+esc(a.t)+'</a><i id="b-'+a.id+'">0%</i></b>'+
-    '<div class="track"><div class="fill" id="f-'+a.id+'"></div></div></div>');
-  cards.insertAdjacentHTML("beforeend",
-    '<div class="card"><div class="pr">Prioridad '+a.pr+'</div><h3>'+esc(a.t)+'</h3>'+
-    '<p>'+esc(a.d.split(".")[0])+'.</p><a class="go" href="'+h+'">Abrir actividad →</a></div>');
+  ch.insertAdjacentHTML("beforeend",
+    '<div class="chan"><span class="ix">'+a.pr+'</span>'+
+    '<a class="cn" href="'+h+'">'+esc(a.t)+'</a>'+
+    segsHTML(12,"sm")+'<span class="pc" id="p-'+a.id+'">0%</span></div>');
+  tiles.insertAdjacentHTML("beforeend",
+    '<a class="tile" href="'+h+'"><div class="r"><span class="i">Prioridad '+a.pr+'</span>'+
+    '<span class="p" id="tp-'+a.id+'">0%</span></div>'+
+    '<h3>'+esc(a.t)+'</h3><p>'+esc(a.d.split(".")[0])+'.</p>'+segsHTML(12,"sm")+'</a>');
 });
 
-function render(){
-  ACTS.forEach(function(a){
+function render(anim){
+  ACTS.forEach(function(a,i){
     var r=actPct(a);
-    document.getElementById("b-"+a.id).textContent=r.p+"%";
-    var f=document.getElementById("f-"+a.id);
-    f.style.width=r.p+"%"; f.style.background=color(r.p);
+    document.getElementById("p-"+a.id).textContent=r.p+"%";
+    document.getElementById("p-"+a.id).style.color=color(r.p);
+    document.getElementById("tp-"+a.id).textContent=r.p+"%";
+    document.getElementById("tp-"+a.id).style.color=color(r.p);
+    document.querySelectorAll(".chan")[i].querySelector(".segs").__p=r.p;
+    fillSegs(document.querySelectorAll(".chan")[i].querySelector(".segs"),r.p,anim?14:0);
+    fillSegs(document.querySelectorAll(".tile")[i].querySelector(".segs"),r.p,anim?14:0);
   });
-  var g=globalPct(), C=2*Math.PI*86, ring=document.getElementById("ring");
-  ring.setAttribute("stroke-dasharray",C);
-  ring.setAttribute("stroke-dashoffset",C*(1-g/100));
-  ring.setAttribute("stroke",color(g));
+  var g=globalPct();
   var el=document.getElementById("pctAll");
   el.textContent=g+"%"; el.style.color=color(g);
+  fillSegs(document.getElementById("segAll").firstChild,g,anim?20:0);
+  var e2=document.getElementById("estado"), d2=document.getElementById("detalle");
+  if(g===0){ e2.textContent="Sin marcar"; d2.textContent="Marca las tareas dentro de cada actividad"; }
+  else if(g<50){ e2.textContent="La operación está floja"; d2.textContent="Más de la mitad de las tareas no se están haciendo"; }
+  else if(g<80){ e2.textContent="Va, pero hay huecos"; d2.textContent="Revisa la actividad con el porcentaje más bajo"; }
+  else if(g<100){ e2.textContent="La operación está firme"; d2.textContent="Falta poco para que todo esté cubierto"; }
+  else { e2.textContent="Todo cubierto"; d2.textContent="Ahora el trabajo es mejorar los sistemas, no sostenerlos"; }
 }
-render();
+requestAnimationFrame(function(){ render(true); });
 
-var sbox=document.getElementById("steps");
+var seq=document.getElementById("seq");
 PASOS.forEach(function(p){
-  sbox.insertAdjacentHTML("beforeend",
-    '<div class="step" data-i="'+p.n+'"><div class="n">'+p.n+'</div>'+
-    '<div><b>'+esc(p.t)+'</b><small>'+esc(p.d)+'</small><em>'+esc(p.r)+'</em></div>'+
-    '<div class="mk">Pendiente</div></div>');
+  seq.insertAdjacentHTML("beforeend",
+    '<div class="s" data-i="'+p.n+'" tabindex="0" role="button"><span class="mk">'+p.n+'</span>'+
+    '<div class="in"><b>'+esc(p.t)+'</b><p>'+esc(p.d)+'</p><em>'+esc(p.r)+'</em></div></div>');
 });
-var steps=document.querySelectorAll(".step");
+var pasos=document.querySelectorAll(".seq .s");
 function renderPasos(){
-  steps.forEach(function(s){
-    var i=+s.dataset.i, mk=s.querySelector(".mk");
-    s.classList.remove("done","now");
-    if(i<S.paso){ s.classList.add("done"); mk.textContent="Hecho"; }
-    else if(i===S.paso){ s.classList.add("now"); mk.textContent="Aquí voy"; }
-    else { mk.textContent="Pendiente"; }
+  pasos.forEach(function(s){
+    var i=+s.dataset.i;
+    s.classList.toggle("done",i<S.paso);
+    s.classList.toggle("here",i===S.paso);
+    s.querySelector(".mk").innerHTML = i<S.paso ? "&#10003;" : i;
   });
   document.getElementById("pasoTxt").textContent =
-    S.paso ? ("Voy en el paso "+S.paso+" de "+PASOS.length+".") : "Todavía no he marcado en qué paso voy. Toca uno.";
+    S.paso ? ("Estoy en el paso "+S.paso+" de "+PASOS.length+".") : "Toca el paso en el que estás.";
 }
-steps.forEach(function(s){
-  s.addEventListener("click",function(){
-    var i=+s.dataset.i; S.paso=(S.paso===i)?0:i; save(); renderPasos();
-  });
+pasos.forEach(function(s){
+  function pick(){ var i=+s.dataset.i; S.paso=(S.paso===i)?0:i; save(); renderPasos(); }
+  s.addEventListener("click",pick);
+  s.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } });
 });
 renderPasos();
 
 document.getElementById("reset").addEventListener("click",function(){
-  if(!confirm("¿Borrar todo lo marcado y lo escrito en todas las páginas?")) return;
+  if(!confirm("Esto borra todo lo marcado y lo escrito en todas las páginas. ¿Sigo?")) return;
   try{ localStorage.removeItem(K); }catch(e){}
   location.reload();
 });

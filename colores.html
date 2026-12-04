@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Colores | MI OPERACIÓN</title>
-<link rel="stylesheet" href="assets/style.css">
+<title>Colores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <div class="ph"><div class="wrap">
-  <div class="kicker">Apariencia</div>
+  <p class="eyebrow">Apariencia del panel</p>
   <h1>Colores</h1>
-  <p class="lead">Elijo el fondo y el color principal. El cambio se aplica al instante y se guarda para todas las páginas del panel.</p>
+  <p class="lead">El cambio se aplica al instante y queda guardado para todas las páginas.</p>
 </div></div>
 
 <section>
   <div class="wrap">
     <h2>Fondo</h2>
-    <p class="sub">Cómo se ve la base de todas las páginas.</p>
+    <p class="sub">La base de todas las páginas.</p>
     <div class="swatches" id="fondos"></div>
   </div>
 </section>
@@ -25,63 +25,62 @@
 <section>
   <div class="wrap">
     <h2>Color principal</h2>
-    <p class="sub">El acento: títulos de sección, enlaces, bordes activos y los cables.</p>
+    <p class="sub">Marca los enlaces, la pestaña activa, el paso actual y los cables.</p>
     <div class="swatches" id="acentos"></div>
-
-    <h3 style="margin-top:32px">Color propio</h3>
-    <p class="sub" style="margin-bottom:12px">Si quiero uno que no está en la lista.</p>
-    <input type="color" id="pick" style="width:70px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer">
+    <div style="margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <input type="color" id="pick" aria-label="Color propio"
+        style="width:62px;height:42px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel);cursor:pointer;padding:3px">
+      <span class="hint">O elijo uno propio.</span>
+    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <h2>Cómo queda</h2>
-    <p class="sub">Vista rápida con los colores elegidos.</p>
-    <div class="panel" style="grid-template-columns:1fr">
-      <div>
-        <div class="pr">Prioridad 1</div>
-        <h3>Investigación y selección de productos</h3>
-        <p class="sub" style="margin:6px 0 14px">Así se ven las tarjetas y las barras con este color.</p>
-        <div class="bar"><b>Ejemplo <i>72%</i></b><div class="track"><div class="fill" style="width:72%;background:var(--warn)"></div></div></div>
-        <div class="prev">
-          <span class="chip" style="background:var(--acc-s);color:var(--acc)">Acento</span>
-          <span class="chip" style="background:rgba(54,211,153,.12);color:var(--ok)">Bien</span>
-          <span class="chip" style="background:rgba(255,176,32,.12);color:var(--warn)">Atención</span>
-          <span class="chip" style="background:rgba(248,114,114,.12);color:var(--bad)">Problema</span>
-        </div>
-        <p style="margin-top:16px"><button class="btn">Botón principal</button> <button class="btn ghost">Secundario</button></p>
+    <p class="sub">Los mismos elementos del panel, con los colores elegidos.</p>
+    <div class="console">
+      <div class="readout">
+        <div class="big" style="color:var(--warn)">64%</div>
+        <div class="cap"><b>Va, pero hay huecos</b><span>Revisa la actividad con el porcentaje más bajo</span></div>
       </div>
+      <div id="demo"></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:22px">
+        <span class="chip" style="background:var(--acc-s);color:var(--acc)">Color principal</span>
+        <span class="chip" style="background:rgba(63,191,127,.13);color:var(--ok)">Al día</span>
+        <span class="chip" style="background:rgba(232,163,61,.13);color:var(--warn)">Con huecos</span>
+        <span class="chip" style="background:rgba(226,96,90,.13);color:var(--bad)">Se está cayendo</span>
+      </div>
+      <p style="margin:20px 0 0"><button class="btn">Botón principal</button>
+        <button class="btn ghost" id="def" style="margin-left:8px">Volver a los de fábrica</button></p>
     </div>
-    <p class="hint" style="margin-top:18px"><button class="btn ghost" id="def">Volver a los colores de fábrica</button></p>
   </div>
 </section>
 
-<footer><div class="wrap"><a href="index.html">← Volver al inicio</a></div></footer>
+<div class="wrap" id="pn"></div>
+<footer><div class="wrap">&nbsp;</div></footer>
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 navbar("colores.html");
-
+document.getElementById("demo").innerHTML=segsHTML(32);
 var fb=document.getElementById("fondos"), ab=document.getElementById("acentos");
 function paint(){
   fb.innerHTML=FONDOS.map(function(f){
     var on=(S.tema.fondo||"oscuro")===f.k;
-    var bgs={oscuro:"#0b0e13",medianoche:"#070a12",carbon:"#111213",claro:"#f6f8fc"};
-    return '<div class="sw'+(on?" on":"")+'" data-f="'+f.k+'">'+
-      '<div class="dot" style="background:'+bgs[f.k]+';border:1px solid var(--line)"></div>'+
-      '<b>'+f.n+'</b><small>'+f.d+'</small></div>';
+    return '<button type="button" class="sw'+(on?" on":"")+'" data-f="'+f.k+'">'+
+      '<span class="dot" style="background:'+f.c+'"></span><b>'+f.n+'</b><small>'+f.d+'</small></button>';
   }).join("");
   ab.innerHTML=ACENTOS.map(function(a){
     var on=S.tema.acc.toLowerCase()===a.k.toLowerCase();
-    return '<div class="sw'+(on?" on":"")+'" data-a="'+a.k+'">'+
-      '<div class="dot" style="background:'+a.k+'"></div><b>'+a.n+'</b><small>'+a.k+'</small></div>';
+    return '<button type="button" class="sw'+(on?" on":"")+'" data-a="'+a.k+'">'+
+      '<span class="dot" style="background:'+a.k+'"></span><b>'+a.n+'</b><small>'+a.k+'</small></button>';
   }).join("");
   document.getElementById("pick").value=S.tema.acc;
+  fillSegs(document.getElementById("demo").firstChild,64,0);
 }
 paint();
-
 document.addEventListener("click",function(e){
   var f=e.target.closest("[data-f]");
   if(f){ S.tema.fondo=f.dataset.f; save(); applyTheme(); paint(); return; }
@@ -92,8 +91,9 @@ document.getElementById("pick").addEventListener("input",function(e){
   S.tema.acc=e.target.value; save(); applyTheme(); paint();
 });
 document.getElementById("def").addEventListener("click",function(){
-  S.tema={acc:"#4ea3ff",fondo:"oscuro"}; save(); applyTheme(); paint();
+  S.tema={acc:"#5b9dff",fondo:"oscuro"}; save(); applyTheme(); paint();
 });
+document.getElementById("pn").innerHTML=pagenav({h:"mentalidad.html",n:"Mentalidad"},{h:"index.html",n:"Inicio"});
 </script>
 </body>
 </html>
