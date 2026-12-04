@@ -3,94 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi operación</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
+<title>Panel · Mi operación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="app">
+<aside class="rail" id="rail"></aside>
+<main class="main">
 
-<div class="ph"><div class="wrap">
-  <p class="eyebrow">Panel de control del negocio</p>
-  <h1>Mi operación</h1>
-  <p class="lead">Cinco actividades sostienen todo. Aquí veo cuáles se están haciendo y cuáles se están dejando caer, antes de decidir qué cortar, qué arreglar y qué escalar.</p>
-</div></div>
+  <div class="ph"><div class="inner"><div>
+    <p class="eyebrow">Panel de control del negocio</p>
+    <h1>Mi operación</h1>
+    <p class="lead">Cinco actividades sostienen todo. Aquí veo cuáles se están haciendo y cuáles se están dejando caer, antes de decidir qué cortar, qué arreglar y qué escalar.</p>
+  </div></div></div>
 
-<section>
-  <div class="wrap">
+  <section><div class="inner">
     <div class="console">
       <div class="readout">
         <div class="big" id="pctAll">0%</div>
         <div class="cap"><b id="estado">Sin marcar</b><span id="detalle">Marca las tareas dentro de cada actividad</span></div>
       </div>
       <div id="segAll"></div>
-
-      <div class="channels" id="channels"></div>
+      <div class="rows" id="rows"></div>
     </div>
-    <p class="hint" style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-      Se guarda en este navegador.
-      <button class="btn ghost" id="reset">Reiniciar todo</button>
-    </p>
-  </div>
-</section>
+  </div></section>
 
-<section>
-  <div class="wrap">
-    <h2>Las cinco actividades</h2>
-    <p class="sub">Están en orden de prioridad. Cada una tiene su página con sus tareas y su sistema.</p>
-    <div class="tiles" id="tiles"></div>
-  </div>
-</section>
+  <section><div class="inner">
+    <h2>Lo que falta por hacer</h2>
+    <p class="sub">Las tareas que todavía no están marcadas, en orden de prioridad. Son las que están bajando el porcentaje.</p>
+    <div id="pend"></div>
+  </div></section>
 
-<section>
-  <div class="wrap">
+  <section><div class="inner">
     <h2>Dónde voy en el proceso</h2>
     <p class="sub">Cinco pasos en orden. Toco el que estoy haciendo ahora.</p>
     <div class="seq" id="seq"></div>
-    <p class="hint" id="pasoTxt" style="margin-top:18px;margin-left:30px"></p>
-  </div>
-</section>
+    <p class="hint" style="margin:16px 0 0 28px" id="pasoTxt"></p>
+  </div></section>
 
-<footer><div class="wrap">Reviso este panel antes de tomar cualquier decisión grande.</div></footer>
+  <section><div class="inner">
+    <h2>Avance del análisis</h2>
+    <p class="sub">Cuántos de los seis elementos llevas respondidos en cada actividad, contando el sistema general y el de cada tarea.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Actividad</th><th>Elementos respondidos</th><th>Cables</th><th></th></tr></thead>
+      <tbody id="avance"></tbody>
+    </table></div>
+    <p class="hint" style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      Todo se guarda en este navegador. <button class="btn ghost" id="reset">Reiniciar todo</button></p>
+  </div></section>
+
+  <footer><div class="inner">Reviso este panel antes de tomar cualquier decisión grande.</div></footer>
+</main>
+</div>
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 navbar("index.html");
-
 document.getElementById("segAll").innerHTML=segsHTML(32);
-var ch=document.getElementById("channels"), tiles=document.getElementById("tiles");
+
+var rows=document.getElementById("rows");
 ACTS.forEach(function(a){
-  var h="actividad-"+a.pr+".html";
-  ch.insertAdjacentHTML("beforeend",
-    '<div class="chan"><span class="ix">'+a.pr+'</span>'+
-    '<a class="cn" href="'+h+'">'+esc(a.t)+'</a>'+
-    segsHTML(12,"sm")+'<span class="pc" id="p-'+a.id+'">0%</span></div>');
-  tiles.insertAdjacentHTML("beforeend",
-    '<a class="tile" href="'+h+'"><div class="r"><span class="i">Prioridad '+a.pr+'</span>'+
-    '<span class="p" id="tp-'+a.id+'">0%</span></div>'+
-    '<h3>'+esc(a.t)+'</h3><p>'+esc(a.d.split(".")[0])+'.</p>'+segsHTML(12,"sm")+'</a>');
+  rows.insertAdjacentHTML("beforeend",
+    '<a class="row" href="actividad-'+a.pr+'.html"><span class="ix">'+a.pr+'</span>'+
+    '<span class="nm">'+esc(a.t)+'</span>'+segsHTML(12,"sm")+
+    '<span class="pc" id="p-'+a.id+'">0%</span><span class="ch">&rsaquo;</span></a>');
 });
+
+function pintaPend(){
+  var p=pendientes(), box=document.getElementById("pend");
+  if(!p.length){ box.innerHTML='<div class="empty">No queda nada sin marcar. Ahora el trabajo es mejorar los sistemas, no sostenerlos.</div>'; return; }
+  box.innerHTML='<div class="pend">'+p.slice(0,8).map(function(x){
+    return '<a class="p" href="actividad-'+x.a.pr+'.html"><span class="w"></span>'+
+      '<span class="tt">'+esc(x.t)+'</span><span class="ar">'+esc(x.a.corto)+'</span></a>';
+  }).join("")+'</div>'+(p.length>8?'<p class="hint" style="margin-top:12px">y '+(p.length-8)+' más.</p>':"");
+}
+
+function elemCount(key){ return ELEM.filter(function(e){ return filled(key,e.k); }).length; }
+function pintaAvance(){
+  document.getElementById("avance").innerHTML=ACTS.map(function(a){
+    var tot=(a.tasks.length+1)*6, hecho=elemCount(a.id+".general"), cab=(S.cables[a.id+".general"]||[]).length;
+    a.tasks.forEach(function(t,i){ hecho+=elemCount(a.id+".t"+i); cab+=(S.cables[a.id+".t"+i]||[]).length; });
+    return '<tr><td>'+esc(a.corto)+'</td><td>'+hecho+' de '+tot+'</td><td>'+cab+'</td>'+
+      '<td><a href="actividad-'+a.pr+'.html">Abrir</a></td></tr>';
+  }).join("");
+}
 
 function render(anim){
   ACTS.forEach(function(a,i){
-    var r=actPct(a);
-    document.getElementById("p-"+a.id).textContent=r.p+"%";
-    document.getElementById("p-"+a.id).style.color=color(r.p);
-    document.getElementById("tp-"+a.id).textContent=r.p+"%";
-    document.getElementById("tp-"+a.id).style.color=color(r.p);
-    document.querySelectorAll(".chan")[i].querySelector(".segs").__p=r.p;
-    fillSegs(document.querySelectorAll(".chan")[i].querySelector(".segs"),r.p,anim?14:0);
-    fillSegs(document.querySelectorAll(".tile")[i].querySelector(".segs"),r.p,anim?14:0);
+    var r=actPct(a), e=document.getElementById("p-"+a.id);
+    e.textContent=r.p+"%"; e.style.color=color(r.p);
+    fillSegs(document.querySelectorAll(".rows .segs")[i],r.p,anim?14:0);
   });
-  var g=globalPct();
-  var el=document.getElementById("pctAll");
+  var g=globalPct(), el=document.getElementById("pctAll");
   el.textContent=g+"%"; el.style.color=color(g);
   fillSegs(document.getElementById("segAll").firstChild,g,anim?20:0);
   var e2=document.getElementById("estado"), d2=document.getElementById("detalle");
   if(g===0){ e2.textContent="Sin marcar"; d2.textContent="Marca las tareas dentro de cada actividad"; }
   else if(g<50){ e2.textContent="La operación está floja"; d2.textContent="Más de la mitad de las tareas no se están haciendo"; }
   else if(g<80){ e2.textContent="Va, pero hay huecos"; d2.textContent="Revisa la actividad con el porcentaje más bajo"; }
-  else if(g<100){ e2.textContent="La operación está firme"; d2.textContent="Falta poco para que todo esté cubierto"; }
-  else { e2.textContent="Todo cubierto"; d2.textContent="Ahora el trabajo es mejorar los sistemas, no sostenerlos"; }
+  else if(g<100){ e2.textContent="La operación está firme"; d2.textContent="Falta poco para cubrirlo todo"; }
+  else { e2.textContent="Todo cubierto"; d2.textContent="Ahora el trabajo es mejorar los sistemas"; }
+  refreshRail(); pintaPend(); pintaAvance();
 }
 requestAnimationFrame(function(){ render(true); });
 

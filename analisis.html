@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Análisis</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="app">
+<aside class="rail" id="rail"></aside>
+<main class="main">
 
-<div class="ph"><div class="wrap">
+<div class="ph"><div class="inner"><div>
   <p class="eyebrow">Cómo encontrar lo que hay que mejorar</p>
   <h1>Análisis</h1>
   <p class="lead">Seis elementos para desarmar cualquier actividad, las preguntas que le corresponden a cada área y un ejemplo completo de cómo se pasa de un problema a una oportunidad.</p>
-</div></div>
+</div></div></div>
 
 <section>
-  <div class="wrap">
+  <div class="inner">
     <h2>Los seis elementos</h2>
     <p class="sub">Son los mismos que aparecen en pestañas dentro de cada sistema, tanto en la actividad como en cada tarea.</p>
     <div class="grid g2" id="elems"></div>
@@ -23,7 +26,7 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="inner">
     <h2>Qué investigar en cada área</h2>
     <p class="sub">Las respuestas van dentro del sistema de cada actividad.</p>
     <div class="tbl"><table>
@@ -40,7 +43,7 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="inner">
     <h2>Un análisis terminado</h2>
     <p class="sub">Así se ve de principio a fin.</p>
     <div class="grid g3">
@@ -73,7 +76,7 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="inner">
     <h2>Mi análisis del negocio completo</h2>
     <p class="sub">Lo que voy encontrando mientras reviso las actividades.</p>
     <div id="libre"></div>
@@ -81,8 +84,10 @@
 </section>
 
 <div class="wrap" id="pn"></div>
-<footer><div class="wrap">&nbsp;</div></footer>
+<footer><div class="inner">&nbsp;</div></footer>
 
+</main>
+</div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
@@ -92,7 +97,7 @@ document.getElementById("elems").innerHTML=ELEM.map(function(e,i){
 }).join("");
 document.getElementById("libre").innerHTML=sysHTML("analisis.libre","Análisis general");
 wireSystems();
-document.getElementById("pn").innerHTML=pagenav({h:"actividad-5.html",n:"Finanzas"},{h:"mentalidad.html",n:"Mentalidad"});
+document.getElementById("pn").innerHTML=pagenav({h:"actividad-5.html",n:"Finanzas"},{h:"mentalidad.html",n:"Mentalidad y ruta"});
 </script>
 </body>
 </html>

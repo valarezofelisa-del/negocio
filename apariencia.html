@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apariencia · Mi operación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+<aside class="rail" id="rail"></aside>
+<main class="main">
+
+  <div class="ph"><div class="inner"><div>
+    <p class="eyebrow">Ajustes del panel</p>
+    <h1>Apariencia</h1>
+    <p class="lead">Fondo, color, tipografía, tamaño, esquinas y densidad. Cada cambio se aplica al instante y queda guardado para todas las páginas.</p>
+  </div></div></div>
+
+  <section><div class="inner">
+    <h2>Fondo</h2>
+    <p class="sub">La base de todo el panel. Cuatro oscuros y dos claros.</p>
+    <div class="opts" id="fondos"></div>
+  </div></section>
+
+  <section><div class="inner">
+    <h2>Color principal</h2>
+    <p class="sub">Marca los enlaces, la sección activa, el paso actual y los cables.</p>
+    <div class="opts" id="acentos"></div>
+    <div style="margin-top:16px;display:flex;align-items:center;gap:13px;flex-wrap:wrap">
+      <input type="color" id="pick" aria-label="Color propio"
+        style="width:60px;height:40px;border:1px solid var(--line);border-radius:var(--rs);background:var(--panel);cursor:pointer;padding:3px">
+      <span class="hint">O elijo uno propio.</span>
+    </div>
+  </div></section>
+
+  <section><div class="inner">
+    <h2>Tipografía</h2>
+    <p class="sub">Cada una cambia el carácter del panel. Se ve el nombre escrito con la fuente misma.</p>
+    <div class="opts" id="fuentes"></div>
+  </div></section>
+
+  <section><div class="inner">
+    <h2>Tamaño del texto</h2>
+    <p class="sub">Si lo lees en el celular o de lejos, súbelo.</p>
+    <div class="opts" id="tamanos"></div>
+  </div></section>
+
+  <section><div class="inner">
+    <h2>Esquinas</h2>
+    <p class="sub">Qué tan redondeadas son las tarjetas, botones y campos.</p>
+    <div class="opts" id="radios"></div>
+  </div></section>
+
+  <section><div class="inner">
+    <h2>Densidad</h2>
+    <p class="sub">Cuánto aire hay entre los bloques.</p>
+    <div class="opts" id="densidades"></div>
+  </div></section>
+
+  <section><div class="inner">
+    <h2>Cómo queda</h2>
+    <p class="sub">Los mismos elementos del panel, con todo lo que elegiste.</p>
+    <div class="console">
+      <div class="readout">
+        <div class="big" style="color:var(--warn)">64%</div>
+        <div class="cap"><b>Va, pero hay huecos</b><span>Revisa la actividad con el porcentaje más bajo</span></div>
+      </div>
+      <div id="demo"></div>
+      <div class="rows">
+        <div class="row"><span class="ix">4</span><span class="nm">Gestión operativa y logística</span>
+          <div class="segs sm" id="dseg"></div><span class="pc" style="color:var(--warn)">60%</span><span class="ch">&rsaquo;</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px">
+        <span class="chip" style="background:var(--acc-s);color:var(--acc)">Color principal</span>
+        <span class="chip" style="background:rgba(63,191,127,.13);color:var(--ok)">Al día</span>
+        <span class="chip" style="background:rgba(232,163,61,.13);color:var(--warn)">Con huecos</span>
+        <span class="chip" style="background:rgba(226,96,90,.13);color:var(--bad)">Se está cayendo</span>
+      </div>
+      <p style="margin:20px 0 0"><button class="btn">Botón principal</button>
+        <button class="btn ghost" id="def" style="margin-left:8px">Volver a lo de fábrica</button></p>
+    </div>
+  </div></section>
+
+  <div class="inner" id="pn"></div>
+  <footer><div class="inner">&nbsp;</div></footer>
+</main>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+navbar("apariencia.html");
+document.getElementById("demo").innerHTML=segsHTML(32);
+for(var q=0;q<12;q++) document.getElementById("dseg").insertAdjacentHTML("beforeend","<i></i>");
+
+var STACK={archivo:'"Archivo",sans-serif',inter:'"Inter",sans-serif',sora:'"Sora",sans-serif',
+           mono:'"IBM Plex Sans",sans-serif',serif:'"Source Serif 4",Georgia,serif',
+           sistema:'system-ui,sans-serif'};
+
+function opt(on,inner,attr){ return '<button type="button" class="opt'+(on?" on":"")+'" '+attr+'>'+inner+'</button>'; }
+function paint(){
+  var t=S.tema;
+  document.getElementById("fondos").innerHTML=FONDOS.map(function(f){
+    return opt((t.fondo||"oscuro")===f.k,'<span class="dot" style="background:'+f.c+'"></span><b>'+f.n+'</b><small>'+f.d+'</small>','data-f="'+f.k+'"');
+  }).join("");
+  document.getElementById("acentos").innerHTML=ACENTOS.map(function(a){
+    return opt(t.acc.toLowerCase()===a.k.toLowerCase(),'<span class="dot" style="background:'+a.k+'"></span><b>'+a.n+'</b><small>'+a.k+'</small>','data-a="'+a.k+'"');
+  }).join("");
+  document.getElementById("fuentes").innerHTML=FUENTES.map(function(f){
+    return opt((t.font||"archivo")===f.k,'<span class="samp" style="font-family:'+STACK[f.k]+'">Aa 123 %</span><b>'+f.n+'</b><small>'+f.d+'</small>','data-ft="'+f.k+'"');
+  }).join("");
+  document.getElementById("tamanos").innerHTML=TAMANOS.map(function(x){
+    var px={s:"14,5 px",m:"15,5 px",l:"17 px"}[x.k];
+    return opt((t.size||"m")===x.k,'<b>'+x.n+'</b><small>'+px+'</small>','data-sz="'+x.k+'"');
+  }).join("");
+  document.getElementById("radios").innerHTML=RADIOS.map(function(x){
+    var r={recto:"0",suave:"12px",redondo:"18px"}[x.k];
+    return opt((t.radio||"suave")===x.k,'<span class="shape" style="border-radius:'+r+'"></span><b>'+x.n+'</b>','data-rd="'+x.k+'"');
+  }).join("");
+  document.getElementById("densidades").innerHTML=DENSIDADES.map(function(x){
+    return opt((t.densidad||"comoda")===x.k,'<b>'+x.n+'</b><small>'+x.d+'</small>','data-dn="'+x.k+'"');
+  }).join("");
+  document.getElementById("pick").value=t.acc;
+  fillSegs(document.getElementById("demo").firstChild,64,0);
+  fillSegs(document.getElementById("dseg"),60,0);
+}
+FUENTES.forEach(function(f){ loadFont(f.k); });
+paint();
+
+var MAP={f:"fondo",a:"acc",ft:"font",sz:"size",rd:"radio",dn:"densidad"};
+document.addEventListener("click",function(e){
+  for(var key in MAP){
+    var el=e.target.closest("[data-"+key+"]");
+    if(el){ S.tema[MAP[key]]=el.getAttribute("data-"+key); save(); applyTheme(); paint(); return; }
+  }
+});
+document.getElementById("pick").addEventListener("input",function(e){
+  S.tema.acc=e.target.value; save(); applyTheme(); paint();
+});
+document.getElementById("def").addEventListener("click",function(){
+  S.tema={acc:"#5b9dff",fondo:"oscuro",font:"archivo",size:"m",radio:"suave",densidad:"comoda"};
+  save(); applyTheme(); paint();
+});
+document.getElementById("pn").innerHTML=pagenav({h:"mentalidad.html",n:"Mentalidad y ruta"},{h:"index.html",n:"Panel"});
+</script>
+</body>
+</html>

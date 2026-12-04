@@ -4,71 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestión comercial y atención al cliente</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<div class="app">
+<aside class="rail" id="rail"></aside>
+<main class="main">
 
-<div class="ph"><div class="wrap" style="display:flex;gap:clamp(16px,4vw,34px);align-items:flex-start">
-  <div class="big" style="font-size:clamp(54px,11vw,118px);font-weight:800;line-height:.8;letter-spacing:-.06em;color:var(--tx3);opacity:.45;flex:none;margin-top:6px">3</div>
-  <div>
-    <p class="eyebrow">Prioridad 3 de 5</p>
-    <h1 id="ttl"></h1>
-    <p class="lead" id="desc"></p>
-  </div>
-</div></div>
+  <div class="ph"><div class="inner">
+    <div class="big">3</div>
+    <div>
+      <p class="eyebrow">Prioridad 3 de 5</p>
+      <h1 id="ttl"></h1>
+      <p class="lead" id="desc"></p>
+    </div>
+  </div></div>
 
-<section>
-  <div class="wrap">
+  <section><div class="inner">
     <div class="console">
       <div class="readout">
         <div class="big" id="pct">0%</div>
         <div class="cap"><b id="estado">Sin marcar</b><span id="cuenta"></span></div>
       </div>
       <div id="seg"></div>
-      <p style="margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--tx2);font-size:15px;max-width:62ch">
+      <p style="margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--tx2);font-size:14.8px;max-width:60ch">
         <b style="color:var(--tx);font-weight:650">La pregunta de esta área.</b> <span id="preg"></span>
       </p>
     </div>
-  </div>
-</section>
+  </div></section>
 
-<section>
-  <div class="wrap">
+  <section><div class="inner">
     <h2>Sistema de la actividad</h2>
-    <p class="sub">Los seis elementos que hay que analizar de esta actividad completa. El punto verde marca los que ya respondí.</p>
+    <p class="sub">Los seis elementos que hay que analizar de la actividad completa. El punto verde marca los que ya respondí.</p>
     <div id="general"></div>
-  </div>
-</section>
+  </div></section>
 
-<section>
-  <div class="wrap">
+  <section><div class="inner">
     <h2>Tareas</h2>
     <p class="sub">Marco la que se está haciendo bien. Cada una abre su propio sistema con los mismos seis elementos.</p>
     <div id="tareas"></div>
-  </div>
-</section>
+  </div></section>
 
-<div class="wrap" id="pn"></div>
-<footer><div class="wrap"><a href="analisis.html">Cómo se hace el análisis</a></div></footer>
+  <div class="inner" id="pn"></div>
+  <footer><div class="inner"><a href="analisis.html">Cómo se hace el análisis</a></div></footer>
+</main>
+</div>
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 navbar("actividad-3.html");
 var A=ACTS[2];
-document.title=A.t;
+document.title=A.corto+" · Mi operación";
 document.getElementById("ttl").textContent=A.t;
 document.getElementById("desc").textContent=A.d;
 document.getElementById("preg").textContent=A.preg;
 document.getElementById("seg").innerHTML=segsHTML(24);
 document.getElementById("general").innerHTML=sysHTML(A.id+".general","Sistema general");
 
-var CHK='<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.6 8.8 10 3.4" stroke="#06140d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CHK='<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.6 8.8 10 3.4" stroke="#06140d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var box=document.getElementById("tareas");
 A.tasks.forEach(function(t,i){
   var k=A.id+"-"+i, on=!!S.tasks[k];
   box.insertAdjacentHTML("beforeend",
-    '<div class="task'+(on?" done":"")+'" data-k="'+k+'" data-i="'+i+'">'+
+    '<div class="task'+(on?" done":"")+'" data-k="'+k+'">'+
       '<label class="tl"><input type="checkbox" '+(on?"checked":"")+'>'+
         '<span class="box">'+CHK+'</span><span class="tt">'+esc(t)+'</span>'+
         '<button type="button" class="exp" data-exp="'+i+'">Sistema</button></label>'+
@@ -77,24 +78,21 @@ A.tasks.forEach(function(t,i){
 });
 
 function render(anim){
-  var r=actPct(A);
-  var el=document.getElementById("pct");
+  var r=actPct(A), el=document.getElementById("pct");
   el.textContent=r.p+"%"; el.style.color=color(r.p);
   fillSegs(document.getElementById("seg").firstChild,r.p,anim?16:0);
   document.getElementById("cuenta").textContent=r.d+" de "+r.n+" tareas marcadas";
-  var e2=document.getElementById("estado");
-  e2.textContent = r.p===0?"Sin marcar" : r.p<50?"Se está dejando caer" : r.p<100?"Va, con huecos" : "Al día";
+  document.getElementById("estado").textContent =
+    r.p===0?"Sin marcar" : r.p<50?"Se está dejando caer" : r.p<100?"Va, con huecos" : "Al día";
+  refreshRail();
 }
 requestAnimationFrame(function(){ render(true); });
 
 document.addEventListener("click",function(e){
   var ex=e.target.closest("[data-exp]");
-  if(ex){
-    e.preventDefault();
+  if(ex){ e.preventDefault();
     var d=ex.closest(".task");
-    var ab=d.classList.toggle("open");
-    ex.textContent=ab?"Cerrar":"Sistema";
-  }
+    ex.textContent=d.classList.toggle("open")?"Cerrar":"Sistema"; }
 });
 document.addEventListener("change",function(e){
   if(e.target.type!=="checkbox") return;
@@ -103,11 +101,11 @@ document.addEventListener("change",function(e){
   d.classList.toggle("done",e.target.checked);
   save(); render(false);
 });
-
 wireSystems();
+var i=2;
 document.getElementById("pn").innerHTML=pagenav(
-  3>1?{h:"actividad-"+(3-1)+".html",n:ACTS[2-1>=0?2-1:0].t}:{h:"index.html",n:"Inicio"},
-  3<5?{h:"actividad-"+(3+1)+".html",n:ACTS[2+1<=4?2+1:4].t}:{h:"analisis.html",n:"Análisis"});
+  i>0?{h:"actividad-"+i+".html",n:ACTS[i-1].t}:{h:"index.html",n:"Panel"},
+  i<4?{h:"actividad-"+(i+2)+".html",n:ACTS[i+1].t}:{h:"analisis.html",n:"Cómo analizar"});
 </script>
 </body>
 </html>
