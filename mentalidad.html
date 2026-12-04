@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Negocio — Mentalidad y Ruta</title>
+<style>
+  :root{
+    --bg:#0c0f14; --bg2:#121722; --card:#161c28; --line:#242d3d;
+    --tx:#e8edf5; --tx2:#9aa7bd; --acc:#4ea3ff; --acc2:#36d399; --warn:#ffb020;
+    --rad:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--tx);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--acc);text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  header{padding:64px 0 40px;border-bottom:1px solid var(--line);
+    background:radial-gradient(900px 300px at 20% -10%,rgba(78,163,255,.18),transparent 70%)}
+  .kicker{color:var(--acc);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:14px}
+  h1{font-size:clamp(30px,5.2vw,50px);line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
+  .lead{color:var(--tx2);font-size:18px;max-width:70ch;margin:0}
+  .big-idea{margin-top:28px;padding:20px 22px;border-left:3px solid var(--acc2);
+    background:var(--bg2);border-radius:0 var(--rad) var(--rad) 0;font-size:17px}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(12,15,20,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+  nav a{color:var(--tx2);font-size:13px;font-weight:600;white-space:nowrap;
+    padding:7px 12px;border-radius:999px;border:1px solid transparent}
+  nav a:hover{color:var(--tx);border-color:var(--line);background:var(--bg2)}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(23px,3.4vw,32px);margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--tx2);margin:0 0 30px;max-width:72ch}
+  h3{font-size:17px;margin:0 0 6px}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px}
+  .card p{margin:0;color:var(--tx2);font-size:15px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+    border-radius:9px;background:rgba(78,163,255,.14);color:var(--acc);
+    font-weight:800;font-size:14px;margin-bottom:12px}
+  .card.step .num{background:rgba(54,211,153,.14);color:var(--acc2)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--acc2);background:rgba(54,211,153,.1);padding:3px 9px;border-radius:999px;margin-top:12px}
+
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-size:14px;font-weight:600}
+  .flow i{color:var(--tx2);font-style:normal}
+
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--tx2);font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
+  td:first-child{font-weight:600;white-space:nowrap}
+  .tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+
+  .levels{display:grid;gap:12px}
+  .lvl{display:flex;gap:16px;align-items:flex-start;background:var(--card);
+    border:1px solid var(--line);border-left:3px solid var(--line);border-radius:var(--rad);padding:18px 20px}
+  .lvl:last-child{border-left-color:var(--acc2)}
+  .lvl b{display:block;font-size:16px;margin-bottom:2px}
+  .lvl span{color:var(--tx2);font-size:15px}
+
+  .check{display:flex;gap:13px;align-items:flex-start;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--rad);padding:15px 18px;cursor:pointer;margin-bottom:10px}
+  .check input{margin-top:5px;width:17px;height:17px;accent-color:var(--acc2);flex:none;cursor:pointer}
+  .check b{display:block;font-size:15px}
+  .check small{color:var(--tx2);font-size:14px}
+  .check.done b,.check.done small{opacity:.45;text-decoration:line-through}
+
+  .quote{font-size:19px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:var(--rad);padding:26px;margin-top:22px}
+  .quote strong{color:var(--acc2)}
+
+  ul.plain{margin:10px 0 0;padding-left:20px;color:var(--tx2);font-size:15px}
+  ul.plain li{margin-bottom:6px}
+
+  footer{padding:40px 0 70px;color:var(--tx2);font-size:14px}
+  @media(max-width:640px){header{padding:44px 0 30px}section{padding:42px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Objetivo · Libertad financiera</div>
+    <h1>No construyo una tienda.<br>Construyo una empresa.</h1>
+    <p class="lead">Esta es mi hoja de ruta: la mentalidad, los 6 pasos y los pilares que tengo que tener presentes todos los días para pasar de vender pedidos a dirigir una organización rentable, sistematizada y escalable.</p>
+    <div class="big-idea">El dinero es el <b>resultado</b> de crear valor, conseguir clientes, operar bien y construir algo que pueda crecer. No construyo una empresa para vender productos: construyo una empresa capaz de <b>encontrar problemas, elegir soluciones y llevarlas al mercado una y otra vez</b>.</div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#mentalidad">Mentalidad</a>
+  <a href="#pasos">Los 6 pasos</a>
+  <a href="#ruta">Mi ruta ahora</a>
+  <a href="#pilares">8 pilares</a>
+  <a href="#etapas">Etapas</a>
+  <a href="#preguntas">Preguntas clave</a>
+  <a href="#mejoras">Dónde mejorar</a>
+  <a href="#estudiar">Qué estudiar</a>
+  <a href="#objetivos">Mis objetivos</a>
+</div></nav>
+
+<section id="mentalidad">
+  <div class="wrap">
+    <h2>1. El cambio de mentalidad</h2>
+    <p class="sub">La diferencia entre quien trabaja para ganar dinero y quien construye una empresa para crear riqueza.</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Dejo de preguntarme</h3>
+        <p>«¿Cómo consigo vender 100 pedidos?»</p>
+      </div>
+      <div class="card">
+        <h3>Y empiezo a preguntarme</h3>
+        <p>«¿Cómo construyo una organización capaz de conseguir 100.000 pedidos, atender bien a esos clientes y seguir siendo rentable?»</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 12px">Los tres niveles de pensamiento</h3>
+    <div class="levels">
+      <div class="lvl"><b>Operador</b><span>¿Cómo hago esta tarea?</span></div>
+      <div class="lvl"><b>Gerente</b><span>¿Cómo consigo que esta actividad funcione mejor?</span></div>
+      <div class="lvl"><b>Empresario</b><span>¿Cómo construyo un sistema que produzca buenos resultados de forma consistente y pueda crecer?</span></div>
+    </div>
+    <p class="sub" style="margin-top:14px">Necesito los tres, pero progresivamente tengo que desarrollar el tercero.</p>
+
+    <div class="quote">La prueba de fuego: <strong>si mañana desaparezco de las operaciones durante 30 días, ¿mi empresa seguiría funcionando?</strong> Si la respuesta es no, todavía tengo un negocio que depende demasiado de mí.</div>
+
+    <h3 style="margin:34px 0 12px">Tres cosas que no son lo mismo</h3>
+    <div class="grid g3">
+      <div class="card"><h3>Facturación</h3><p>Lo que entra. Puedo vender muchísimo y tener problemas financieros.</p></div>
+      <div class="card"><h3>Ganancia</h3><p>Lo que queda después de cubrir todos los costos.</p></div>
+      <div class="card"><h3>Patrimonio</h3><p>Lo que valgo: activos, participación en negocios rentables, capital bien gestionado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pasos">
+  <div class="wrap">
+    <h2>2. Los 6 pasos para construir la empresa</h2>
+    <p class="sub">El proceso completo, en orden. No es una secuencia rígida: es un ciclo de mejora continua.</p>
+    <div class="grid g2">
+      <div class="card step"><div class="num">1</div><h3>Identificar problemas y oportunidades</h3><p>Investigar el mercado, conocer las necesidades reales de la gente y descubrir problemas que todavía tienen soluciones deficientes.</p></div>
+      <div class="card step"><div class="num">2</div><h3>Encontrar productos que los resuelvan</h3><p>Seleccionar productos que de verdad aporten valor, tengan demanda y permitan construir una buena propuesta comercial.</p></div>
+      <div class="card step"><div class="num">3</div><h3>Construir un modelo de negocio rentable</h3><p>Conseguir clientes, vender, entregar correctamente y generar beneficios después de cubrir todos los costos.</p></div>
+      <div class="card step"><div class="num">4</div><h3>Validar la sostenibilidad a largo plazo</h3><p>Comprobar que el negocio mantiene su rentabilidad, conserva clientes, se adapta al mercado y compite.</p></div>
+      <div class="card step"><div class="num">5</div><h3>Organizar y sistematizar</h3><p>Crear áreas, procesos, indicadores, responsabilidades, equipos y herramientas para que la empresa funcione ordenadamente.</p></div>
+      <div class="card step"><div class="num">6</div><h3>Optimizar y escalar</h3><p>Mejorar continuamente, aumentar la capacidad, llegar a más clientes y expandirse hacia nuevas oportunidades.</p></div>
+    </div>
+
+    <h3 style="margin:34px 0 10px">La cadena, resumida</h3>
+    <div class="flow">
+      <span>Problema del cliente</span><i>→</i>
+      <span>Propuesta de valor</span><i>→</i>
+      <span>Modelo de negocio</span><i>→</i>
+      <span>Sistematización</span><i>→</i>
+      <span>Escalamiento</span>
+    </div>
+  </div>
+</section>
+
+<section id="ruta">
+  <div class="wrap">
+    <h2>3. Mi ruta ahora mismo</h2>
+    <p class="sub">Las cinco etapas en las que tengo que trabajar, en este orden, partiendo de donde estoy hoy.</p>
+    <div class="grid g2">
+      <div class="card"><div class="num">1</div><h3>Organizar y sistematizar el negocio</h3><p>Documentar actividades, organizar áreas, establecer procedimientos, definir responsabilidades y crear indicadores.</p><span class="tag">Resultado: sé cómo funciona mi empresa</span></div>
+      <div class="card"><div class="num">2</div><h3>Analizar y detectar oportunidades</h3><p>Revisar cada área: qué funciona mal, qué limita el crecimiento y dónde se está perdiendo dinero o valor para el cliente.</p><span class="tag">Resultado: sé qué mejorar y por qué</span></div>
+      <div class="card"><div class="num">3</div><h3>Mejorar la propuesta de valor</h3><p>Mejorar productos, proveedores, calidad, publicidad, atención, experiencia de compra y cumplimiento de entregas.</p><span class="tag">Resultado: resuelvo mejor el problema</span></div>
+      <div class="card"><div class="num">4</div><h3>Modelo rentable y repetible</h3><p>Comprobar que puedo adquirir clientes, entregar bien y generar beneficios de forma consistente.</p><span class="tag">Resultado: un modelo que puedo repetir</span></div>
+      <div class="card"><div class="num">5</div><h3>Escalar y expandir</h3><p>Aumentar capacidad operativa, llegar a más clientes, desarrollar nuevos productos y mercados, construir equipo.</p><span class="tag">Resultado: crece sin depender de mí</span></div>
+    </div>
+
+    <div class="quote" style="font-size:17px">Lo primero no es buscar diez productos nuevos ni multiplicar la publicidad. Lo primero es hacer <strong>una radiografía de mi negocio</strong>: para cada actividad, escribir qué se hace, cómo se hace, quién lo hace, qué recursos necesita, qué resultado debe producir, cómo se mide, qué problemas tiene y qué se puede mejorar. Después priorizo las mejoras por impacto en el cliente, impacto financiero y esfuerzo.</div>
+  </div>
+</section>
+
+<section id="pilares">
+  <div class="wrap">
+    <h2>4. Los 8 pilares de una empresa exitosa</h2>
+    <p class="sub">Las áreas que tengo que desarrollar si quiero construir algo grande.</p>
+    <div class="grid g2">
+      <div class="card"><div class="num">01</div><h3>Propósito y resolución de problemas</h3><p>Tener claro qué necesidad satisface la empresa y para quién existe. No inventar productos porque sí.</p></div>
+      <div class="card"><div class="num">02</div><h3>Producto y propuesta de valor</h3><p>Una solución útil, de calidad, con una razón clara para ser elegida. No puedo depender de vender productos mediocres con publicidad excelente.</p></div>
+      <div class="card"><div class="num">03</div><h3>Modelo de negocio rentable</h3><p>Saber exactamente cuánto cuesta conseguir un cliente, entregar el producto, mantener la operación y cuánto queda al final.</p></div>
+      <div class="card"><div class="num">04</div><h3>Marketing y distribución</h3><p>Llegar a las personas correctas, comunicar el valor y convertir interesados en clientes. Un gran producto que nadie conoce es un problema de distribución.</p></div>
+      <div class="card"><div class="num">05</div><h3>Experiencia y fidelización</h3><p>No solo conseguir compradores nuevos: que queden satisfechos, regresen, recomienden y confíen.</p></div>
+      <div class="card"><div class="num">06</div><h3>Excelencia operativa y sistemas</h3><p>Procesos para producir, vender, entregar y atender bien, con procedimientos, tecnología y responsables definidos.</p></div>
+      <div class="card"><div class="num">07</div><h3>Talento humano y liderazgo</h3><p>Construir equipo que asuma responsabilidades y decida. No convertirme en el empleado con más carga de mi propia empresa.</p></div>
+      <div class="card"><div class="num">08</div><h3>Innovación, medición y crecimiento</h3><p>Analizar resultados, mejorar productos, invertir y crecer con datos, no con expectativas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="etapas">
+  <div class="wrap">
+    <h2>5. De negocio pequeño a empresa grande</h2>
+    <p class="sub">Las etapas por las que pasa una empresa. No hay que hacerlo todo el primer día.</p>
+    <div class="tbl"><table>
+      <tr><th>Etapa</th><th>Qué pasa</th><th>Objetivo</th></tr>
+      <tr><td>1. Validación</td><td>Encontrar un problema, identificar mercado y comprobar que la gente paga por la solución.</td><td>Demostrar que hay oportunidad</td></tr>
+      <tr><td>2. Rentabilidad</td><td>Ventas constantes, costos controlados, modelo que genera beneficios.</td><td>Negocio económicamente viable</td></tr>
+      <tr><td>3. Estandarización</td><td>Procesos, procedimientos documentados, tecnología, operaciones repetibles.</td><td>Dejar de depender de la improvisación</td></tr>
+      <tr><td>4. Equipo</td><td>Contratar, delegar y desarrollar líderes por área.</td><td>Organización, no autoempleo</td></tr>
+      <tr><td>5. Escalamiento</td><td>Más distribución, más capacidad, marca más fuerte, nuevos segmentos.</td><td>Multiplicar la capacidad de crear valor</td></tr>
+      <tr><td>6. Expansión</td><td>Nuevos productos, mercados relacionados, nuevas unidades de negocio.</td><td>Varias fuentes de crecimiento</td></tr>
+    </table></div>
+
+    <h3 style="margin:34px 0 10px">Mi evolución posible</h3>
+    <div class="flow">
+      <span>Hoy: dropshipping</span><i>→</i>
+      <span>Empresa de e-commerce con áreas</span><i>→</i>
+      <span>Marca y operación propia</span><i>→</i>
+      <span>Grupo empresarial</span>
+    </div>
+    <p class="sub" style="margin-top:14px">No necesito abandonar el dropshipping para ser empresario. Lo uso como punto de partida para aprender a comercializar, entender clientes, desarrollar operaciones y generar capital.</p>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <h2>6. Las preguntas que debo llevar en la cabeza</h2>
+    <p class="sub">Una por área. Si no las puedo responder, ahí está el trabajo.</p>
+    <div class="tbl"><table>
+      <tr><th>Área</th><th>Pregunta empresarial</th></tr>
+      <tr><td>Mercado</td><td>¿Qué problema importante puedo resolver?</td></tr>
+      <tr><td>Producto</td><td>¿Cómo puedo ofrecer una solución superior?</td></tr>
+      <tr><td>Clientes</td><td>¿Cómo consigo clientes satisfechos y recurrentes?</td></tr>
+      <tr><td>Competencia</td><td>¿Qué puedo hacer mejor o diferente?</td></tr>
+      <tr><td>Operaciones</td><td>¿Cómo hago que el negocio funcione sin depender de mí?</td></tr>
+      <tr><td>Finanzas</td><td>¿Cómo genero beneficios sostenibles?</td></tr>
+      <tr><td>Crecimiento</td><td>¿Cómo multiplico el valor que ofrece mi empresa?</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="mejoras">
+  <div class="wrap">
+    <h2>7. Dónde mejorar en mi operación</h2>
+    <p class="sub">No mejoro por mejorar: mejoro lo que influye en la solución que recibe el cliente y en la sostenibilidad del negocio.</p>
+    <div class="tbl"><table>
+      <tr><th>Área</th><th>Problema típico</th><th>Mejora</th></tr>
+      <tr><td>Productos</td><td>Producto de baja calidad</td><td>Mejores proveedores y mejor selección</td></tr>
+      <tr><td>Publicidad</td><td>Promesas que no corresponden al producto</td><td>Comunicación honesta y demostraciones</td></tr>
+      <tr><td>Ventas</td><td>Clientes que no confían</td><td>Mejor información y atención</td></tr>
+      <tr><td>Logística</td><td>Pedidos que no se entregan</td><td>Verificación y seguimiento</td></tr>
+      <tr><td>Finanzas</td><td>No sé qué productos dejan más utilidad</td><td>Control de rentabilidad por producto</td></tr>
+    </table></div>
+
+    <h3 style="margin:34px 0 10px">Mis cinco actividades principales hoy</h3>
+    <div class="grid g3">
+      <div class="card"><p>Investigación y selección de productos</p></div>
+      <div class="card"><p>Creación y optimización de publicidad</p></div>
+      <div class="card"><p>Gestión comercial y atención al cliente</p></div>
+      <div class="card"><p>Gestión operativa y logística</p></div>
+      <div class="card"><p>Análisis financiero y dirección estratégica</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="estudiar">
+  <div class="wrap">
+    <h2>8. Lo que tengo que estudiar</h2>
+    <p class="sub">No solo marketing y ventas. Ocho disciplinas.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Estrategia empresarial</h3><p>Cómo competir, posicionarse y construir ventajas.</p></div>
+      <div class="card"><h3>Finanzas corporativas</h3><p>Rentabilidad, flujo de caja, capital y asignación de recursos.</p></div>
+      <div class="card"><h3>Marketing y ventas</h3><p>Cómo adquirir, convertir y retener clientes.</p></div>
+      <div class="card"><h3>Operaciones</h3><p>Cómo construir procesos eficientes.</p></div>
+      <div class="card"><h3>Liderazgo</h3><p>Cómo contratar, dirigir y desarrollar equipos.</p></div>
+      <div class="card"><h3>Innovación y producto</h3><p>Cómo crear soluciones mejores.</p></div>
+      <div class="card"><h3>Análisis de datos</h3><p>Cómo decidir con indicadores.</p></div>
+      <div class="card"><h3>Escalamiento</h3><p>Cómo expandir sin destruir la rentabilidad.</p></div>
+    </div>
+
+    <h3 style="margin:34px 0 10px">Libros</h3>
+    <ul class="plain">
+      <li><b>El mito del emprendedor</b> — construir sistemas y procesos que no dependan del dueño.</li>
+      <li><b>Buena estrategia, mala estrategia</b> — identificar problemas importantes y formular estrategia.</li>
+      <li><b>El método Lean Startup</b> — experimentar, validar productos y mejorar el modelo.</li>
+      <li><b>Scaling Up</b> — escalar personas, estrategia, ejecución y efectivo.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="objetivos">
+  <div class="wrap">
+    <h2>9. Mis objetivos — lo que tengo que lograr</h2>
+    <p class="sub">Marco cada uno cuando esté hecho. Esto es lo que me toca ahora, en orden.</p>
+    <div id="lista">
+      <label class="check"><input type="checkbox" data-k="o1"><span><b>Hacer la radiografía del negocio</b><small>Documentar mis 5 actividades: qué se hace, cómo, quién, recursos, resultado, medición, problemas y mejoras.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o2"><span><b>Definir responsables e indicadores por área</b><small>Que cada área tenga dueño y un número que diga si va bien o mal.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o3"><span><b>Ordenar el flujo de caja y mi sueldo</b><small>Separar el dinero del negocio del mío. Saber cuánto deja cada venta y cuánto queda al final del mes.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o4"><span><b>Saber la rentabilidad real por producto</b><small>Costo de adquisición del cliente, costo de entrega, devoluciones y utilidad neta por producto.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o5"><span><b>Priorizar las mejoras por impacto</b><small>Impacto en el cliente + impacto financiero ÷ esfuerzo. Atacar primero lo que más mueve la aguja.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o6"><span><b>Mejorar la propuesta de valor</b><small>Producto, proveedor, publicidad honesta, atención y cumplimiento de entregas.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o7"><span><b>Escribir los procedimientos</b><small>Que cualquiera pueda ejecutar la operación siguiendo el documento, sin preguntarme.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o8"><span><b>Delegar una actividad completa</b><small>Sacar de mis manos una de las cinco áreas, con procedimiento e indicador.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o9"><span><b>Pasar la prueba de los 30 días</b><small>Que el negocio pueda funcionar sin mí durante un mes.</small></span></label>
+      <label class="check"><input type="checkbox" data-k="o10"><span><b>Escalar lo que ya es rentable y repetible</b><small>Más capacidad, más clientes, nuevos productos. Solo después de que el modelo funcione.</small></span></label>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  Mi documento de dirección. Lo reviso antes de tomar decisiones grandes.
+</div></footer>
+
+<script>
+(function(){
+  var K='negocio-objetivos';
+  var saved={};
+  try{ saved=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ saved={}; }
+  var boxes=document.querySelectorAll('#lista input[type=checkbox]');
+  boxes.forEach(function(b){
+    if(saved[b.dataset.k]){ b.checked=true; b.closest('.check').classList.add('done'); }
+    b.addEventListener('change',function(){
+      b.closest('.check').classList.toggle('done',b.checked);
+      var st={};
+      boxes.forEach(function(x){ if(x.checked) st[x.dataset.k]=1; });
+      try{ localStorage.setItem(K,JSON.stringify(st)); }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
