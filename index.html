@@ -4,351 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MI OPERACIÓN</title>
-<style>
-:root{
-  --bg:#0b0e13;--bg2:#121824;--card:#151c28;--card2:#1b2433;--line:#263146;
-  --tx:#e9eef7;--tx2:#94a3b8;--acc:#4ea3ff;--ok:#36d399;--warn:#ffb020;--bad:#f87272;
-  --rad:14px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);line-height:1.6;
-  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
-a{color:var(--acc);text-decoration:none}
-
-header{padding:48px 0 34px;background:radial-gradient(900px 320px at 15% -20%,rgba(78,163,255,.2),transparent 70%);border-bottom:1px solid var(--line)}
-.kicker{color:var(--acc);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:11px;margin-bottom:12px}
-h1{font-size:clamp(32px,6vw,54px);margin:0 0 10px;letter-spacing:-.02em;line-height:1.08}
-.lead{color:var(--tx2);max-width:68ch;margin:0;font-size:17px}
-
-nav{position:sticky;top:0;z-index:30;background:rgba(11,14,19,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
-nav a{color:var(--tx2);font-size:13px;font-weight:600;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid transparent}
-nav a:hover{color:var(--tx);background:var(--bg2);border-color:var(--line)}
-
-section{padding:48px 0;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(22px,3.3vw,30px);margin:0 0 6px;letter-spacing:-.01em}
-.sub{color:var(--tx2);margin:0 0 26px;max-width:72ch}
-h3{font-size:16px;margin:0 0 8px}
-
-/* ---- panel salud ---- */
-.panel{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:center;
-  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
-@media(max-width:720px){.panel{grid-template-columns:1fr;text-align:center}}
-.gauge{position:relative;width:200px;height:200px;margin:0 auto}
-.gauge svg{transform:rotate(-90deg)}
-.gauge .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gauge .val b{font-size:44px;line-height:1;letter-spacing:-.03em}
-.gauge .val span{font-size:11px;color:var(--tx2);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
-.bars{display:grid;gap:12px}
-.bar b{font-size:14px;display:flex;justify-content:space-between;font-weight:600}
-.bar b i{font-style:normal;color:var(--tx2);font-weight:600}
-.track{height:9px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
-.fill{height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .35s ease}
-.hint{color:var(--tx2);font-size:13px;margin-top:16px}
-
-/* ---- tarjetas ---- */
-.grid{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px}
-.card p{margin:0;color:var(--tx2);font-size:14.5px}
-.pr{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--acc);background:rgba(78,163,255,.13);padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.card a.go{display:inline-block;margin-top:12px;font-size:13px;font-weight:600}
-
-/* ---- 6 pasos ---- */
-.steps{display:grid;gap:10px}
-.step{display:grid;grid-template-columns:38px 1fr auto;gap:14px;align-items:center;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 18px;cursor:pointer}
-.step .n{width:30px;height:30px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--tx2)}
-.step b{font-size:15px;display:block}
-.step small{color:var(--tx2);font-size:13.5px}
-.step .mk{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);
-  border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.step.done{border-color:rgba(54,211,153,.45)}
-.step.done .n{background:rgba(54,211,153,.15);border-color:transparent;color:var(--ok)}
-.step.done .mk{color:var(--ok);border-color:rgba(54,211,153,.4)}
-.step.now{border-color:var(--acc);box-shadow:0 0 0 1px rgba(78,163,255,.35)}
-.step.now .n{background:rgba(78,163,255,.18);color:var(--acc);border-color:transparent}
-.step.now .mk{color:var(--acc);border-color:rgba(78,163,255,.45)}
-
-/* ---- actividad ---- */
-.act{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;margin-bottom:18px}
-.act>.head{padding:22px 24px;border-bottom:1px solid var(--line)}
-.act h3{font-size:19px;margin:0 0 4px}
-.act .desc{color:var(--tx2);font-size:14.5px;margin:10px 0 0}
-.act .pct{float:right;font-weight:800;font-size:19px}
-.body{padding:22px 24px}
-.lbl{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);margin:0 0 12px}
-.task{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer}
-.task:hover{background:var(--card2)}
-.task input{margin-top:4px;width:16px;height:16px;accent-color:var(--ok);flex:none;cursor:pointer}
-.task span{font-size:14.5px}
-.task.done span{opacity:.45;text-decoration:line-through}
-
-details.sys{margin-top:18px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad)}
-details.sys>summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;font-size:14px;
-  display:flex;justify-content:space-between;align-items:center}
-details.sys>summary::-webkit-details-marker{display:none}
-details.sys>summary::after{content:"+";color:var(--tx2);font-size:18px;font-weight:600}
-details.sys[open]>summary::after{content:"−"}
-.sysbody{padding:0 18px 18px;display:grid;gap:14px}
-.row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
-@media(max-width:640px){.row{grid-template-columns:1fr;gap:4px}}
-.row .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);padding-top:9px}
-.row .v{font-size:14.5px;color:var(--tx);background:var(--card);border:1px solid var(--line);
-  border-radius:10px;padding:9px 12px;min-height:38px;white-space:pre-wrap;outline:none}
-.row .v:focus{border-color:var(--acc)}
-.row .v:empty:before{content:attr(data-ph);color:#5b6a80}
-.op{border-left:3px solid var(--warn)}
-
-footer{padding:36px 0 70px;color:var(--tx2);font-size:13.5px}
-.reset{background:none;border:1px solid var(--line);color:var(--tx2);border-radius:999px;
-  padding:7px 14px;font-size:12.5px;cursor:pointer;font-weight:600}
-.reset:hover{color:var(--tx);border-color:var(--bad)}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header><div class="wrap">
+<div class="ph"><div class="wrap">
   <div class="kicker">Panel de control</div>
   <h1>MI OPERACIÓN</h1>
-  <p class="lead">Las 5 actividades que sostienen el negocio, en orden de prioridad. Aquí veo si cada una se está haciendo bien, qué sistema maneja, qué tareas incluye y dónde está la oportunidad de mejorarla.</p>
-</div></header>
+  <p class="lead">Las 5 actividades que sostienen el negocio, en orden de prioridad. Cada una tiene su propia página con sus tareas y su sistema. Aquí veo cómo va todo junto.</p>
+</div></div>
 
-<nav><div class="wrap">
-  <a href="#inicio">Inicio</a>
-  <a href="#proceso">El proceso</a>
-  <a href="#a1">1 · Productos</a>
-  <a href="#a2">2 · Publicidad</a>
-  <a href="#a3">3 · Comercial</a>
-  <a href="#a4">4 · Logística</a>
-  <a href="#a5">5 · Finanzas</a>
-  <a href="mentalidad.html">Mentalidad y ruta →</a>
-</div></nav>
-
-<section id="inicio">
+<section>
   <div class="wrap">
     <h2>Salud de la operación</h2>
     <p class="sub">Este 100% abarca las cinco actividades. Sube cuando marco que cada tarea se está haciendo correctamente, y baja cuando algo se está dejando de hacer.</p>
-
     <div class="panel">
       <div class="gauge">
         <svg width="200" height="200" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="86" fill="none" stroke="#1d2635" stroke-width="16"/>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#1d2635" stroke-width="16" opacity=".5"/>
           <circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="#36d399" stroke-width="16"
-                  stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540"
-                  style="transition:stroke-dashoffset .45s ease,stroke .45s ease"/>
+            stroke-linecap="round" style="transition:stroke-dashoffset .5s ease,stroke .5s ease"/>
         </svg>
         <div class="val"><b id="pctAll">0%</b><span>Operación</span></div>
       </div>
       <div class="bars" id="bars"></div>
     </div>
-    <p class="hint">Todo lo que marco y escribo se guarda en este navegador. <button class="reset" id="reset">Reiniciar todo</button></p>
-
-    <h2 style="margin-top:46px">Las 5 actividades</h2>
-    <p class="sub">En orden de prioridad. Si una se cae, se cae el negocio.</p>
-    <div class="grid g3">
-      <div class="card"><div class="pr">Prioridad 1</div><h3>Investigación y selección de productos</h3><p>Buscar productos ganadores que resuelvan un problema real del mercado.</p><a class="go" href="#a1">Ver sistema →</a></div>
-      <div class="card"><div class="pr">Prioridad 2</div><h3>Creación y optimización de publicidad</h3><p>Llegar al cliente ideal en Meta con ángulos y propuestas que conecten.</p><a class="go" href="#a2">Ver sistema →</a></div>
-      <div class="card"><div class="pr">Prioridad 3</div><h3>Gestión comercial y atención al cliente</h3><p>Bot, embudos, cierres de venta y posventa.</p><a class="go" href="#a3">Ver sistema →</a></div>
-      <div class="card"><div class="pr">Prioridad 4</div><h3>Gestión operativa y logística de pedidos</h3><p>Pedidos, novedades y tasa de entrega.</p><a class="go" href="#a4">Ver sistema →</a></div>
-      <div class="card"><div class="pr">Prioridad 5</div><h3>Análisis financiero, estrategia y crecimiento</h3><p>Los números, los márgenes y si somos rentables.</p><a class="go" href="#a5">Ver sistema →</a></div>
-    </div>
+    <p class="hint" style="margin-top:16px">Todo se guarda en este navegador. <button class="btn ghost" id="reset">Reiniciar todo</button></p>
   </div>
 </section>
 
-<section id="proceso">
+<section>
   <div class="wrap">
-    <h2>El proceso: los 6 pasos</h2>
-    <p class="sub">Toco un paso para marcar en cuál voy. Los anteriores quedan cerrados; el que está en azul es donde estoy ahora.</p>
-    <div class="steps" id="steps">
-      <div class="step" data-i="1"><div class="n">1</div><div><b>Identificar problemas y oportunidades</b><small>Investigar el mercado y descubrir problemas con soluciones deficientes.</small></div><div class="mk">Pendiente</div></div>
-      <div class="step" data-i="2"><div class="n">2</div><div><b>Encontrar productos que los resuelvan</b><small>Productos con demanda real y buena propuesta comercial.</small></div><div class="mk">Pendiente</div></div>
-      <div class="step" data-i="3"><div class="n">3</div><div><b>Construir un modelo de negocio rentable</b><small>Conseguir clientes, entregar bien y que quede ganancia.</small></div><div class="mk">Pendiente</div></div>
-      <div class="step" data-i="4"><div class="n">4</div><div><b>Validar la sostenibilidad a largo plazo</b><small>Que la rentabilidad se mantenga y los clientes se queden.</small></div><div class="mk">Pendiente</div></div>
-      <div class="step" data-i="5"><div class="n">5</div><div><b>Organizar y sistematizar</b><small>Áreas, procesos, indicadores, responsables y herramientas.</small></div><div class="mk">Pendiente</div></div>
-      <div class="step" data-i="6"><div class="n">6</div><div><b>Optimizar y escalar</b><small>Mejorar, aumentar capacidad y llegar a más clientes.</small></div><div class="mk">Pendiente</div></div>
-    </div>
-    <p class="hint" id="stepTxt"></p>
+    <h2>Las 5 actividades</h2>
+    <p class="sub">En orden de prioridad. Entro a cada una para ver sus tareas y su sistema.</p>
+    <div class="grid g3" id="cards"></div>
   </div>
 </section>
 
-<section id="actividades">
+<section>
   <div class="wrap">
-    <h2>Las actividades y su sistema</h2>
-    <p class="sub">Cada actividad tiene sus tareas y, abajo, el sistema que maneja. Los campos del sistema se escriben directo en la página: ahí es donde encuentro las oportunidades de mejora.</p>
-    <div id="acts"></div>
+    <h2>El proceso que estoy haciendo</h2>
+    <p class="sub">Toco el paso en el que voy. Los anteriores quedan cerrados y el actual se marca.</p>
+    <div class="steps" id="steps"></div>
+    <p class="hint" id="pasoTxt" style="margin-top:14px"></p>
   </div>
 </section>
 
 <footer><div class="wrap">Mi operación. La reviso antes de decidir qué cortar, qué arreglar y qué escalar.</div></footer>
 
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
 <script>
-var ACTS=[
- {id:"a1",pr:1,t:"Investigación y selección de productos",
-  d:"Buscamos productos ganadores que solucionen un problema en el mercado. Hacemos una investigación profunda para conocer al cliente y saber qué valor le vamos a dar, y así atacar con ads.",
-  tasks:["Buscar productos ganadores que resuelvan un problema real","Investigar a fondo al cliente: quién es y qué le duele","Definir qué valor le vamos a dar con ese producto","Preparar los ángulos con los que vamos a atacar con ads","Validar proveedor, stock y costo antes de testear"],
-  sys:{herr:"Dropi · Biblioteca de anuncios de Meta · TikTok · proveedores",
-       ent:"Ideas de producto y problemas detectados en el mercado",
-       proc:"1. Rastrear productos y competencia\n2. Validar que resuelva un problema con demanda\n3. Perfilar al cliente (dolor, deseo, objeciones)\n4. Definir propuesta de valor y ángulos\n5. Confirmar costo, proveedor y margen",
-       sal:"Producto elegido + ficha de cliente + ángulos listos para publicidad",
-       ind:"Productos testeados al mes · % que pasan a ganadores",
-       resp:"", frec:"Semanal"}},
- {id:"a2",pr:2,t:"Creación y optimización de publicidad",
-  d:"Hacemos los ads para llegar al cliente ideal por Meta, con ángulos y propuestas de valor que conecten. También la optimización y el análisis de los anuncios para escalarlos.",
-  tasks:["Crear los creativos y copys para el cliente ideal","Montar la campaña con la estructura y nomenclatura definida","Revisar métricas de los anuncios todos los días","Cortar lo que no funciona dentro del límite definido","Escalar los ganadores sin romper la rentabilidad"],
-  sys:{herr:"Meta Ads Manager · editor de video · biblioteca de creativos",
-       ent:"Producto validado, ángulos y propuesta de valor",
-       proc:"1. Producir creativos por ángulo\n2. Lanzar testeo\n3. Leer métricas diarias\n4. Cortar perdedores\n5. Escalar ganadores por tramos",
-       sal:"Campañas rentables y creativos ganadores identificados",
-       ind:"CPA real · ROAS · CTR · costo por mensaje",
-       resp:"", frec:"Diario"}},
- {id:"a3",pr:3,t:"Gestión comercial y atención al cliente",
-  d:"Atendemos a los clientes con un bot automatizado para poder responderle a muchos. Aquí manejamos los embudos, los cierres de venta y la posventa, y nos aseguramos de tener buenas imágenes y buenos embudos.",
-  tasks:["Atender a los clientes con el bot automatizado","Mantener actualizado el embudo y los guiones de cierre","Cerrar las ventas y confirmar los pedidos","Hacer la posventa y responder las objeciones frecuentes","Revisar que las imágenes y el embudo estén a punto"],
-  sys:{herr:"WhatsApp + bot · plantillas de respuesta · embudo de venta",
-       ent:"Mensajes y clientes que llegan desde los anuncios",
-       proc:"1. El bot responde y califica\n2. Se resuelven objeciones con guion\n3. Se cierra y se confirma el pedido\n4. Se pasa a logística\n5. Posventa y seguimiento",
-       sal:"Pedidos confirmados con datos correctos",
-       ind:"% de mensajes que cierran · tiempo de respuesta · % confirmados",
-       resp:"", frec:"Diario"}},
- {id:"a4",pr:4,t:"Gestión operativa y logística de pedidos",
-  d:"Revisamos a diario los pedidos: cuáles están en novedad o atrasados, y los solucionamos. Por medio de gestión comercial resolvemos novedades y problemas de los pedidos, para tener una tasa de entrega óptima y rentable.",
-  tasks:["Revisar los pedidos del día","Detectar los pedidos en novedad o atrasados","Resolver las novedades con el cliente","Verificar direcciones y datos antes de despachar","Vigilar la tasa de entrega y las devoluciones"],
-  sys:{herr:"Dropi · transportadoras · WhatsApp",
-       ent:"Pedidos confirmados por gestión comercial",
-       proc:"1. Revisión diaria de pedidos\n2. Filtrar novedades y atrasos\n3. Contactar al cliente y corregir\n4. Reprogramar o liberar la entrega\n5. Registrar devoluciones",
-       sal:"Pedidos entregados y novedades resueltas",
-       ind:"Tasa de entrega · % de novedades · % de devoluciones",
-       resp:"", frec:"Diario"}},
- {id:"a5",pr:5,t:"Análisis financiero, estrategia y crecimiento",
-  d:"Nos encargamos de la parte financiera del negocio: sacar números, saber si somos rentables, organizar y ver márgenes y datos logísticos.",
-  tasks:["Sacar los números del periodo","Calcular la utilidad real cruzando ventas, ads y devoluciones","Revisar el margen por producto","Separar el flujo de caja, mi sueldo y los gastos del negocio","Decidir qué cortar, qué arreglar y qué escalar"],
-  sys:{herr:"Dropi · Meta Ads · planilla de finanzas",
-       ent:"Ventas, gasto en publicidad, costos y devoluciones",
-       proc:"1. Descargar los datos del periodo\n2. Cruzar ventas con gasto en ads\n3. Descontar devoluciones y costos\n4. Sacar utilidad y margen por producto\n5. Tomar las decisiones de la semana",
-       sal:"Utilidad real y decisiones de corte y escala",
-       ind:"Utilidad neta · margen por producto · CPA real vs CPA objetivo",
-       resp:"", frec:"Semanal"}}
-];
+navbar("index.html");
 
-var K="mi-operacion-v1";
-var S={tasks:{},sys:{},step:0};
-try{ var raw=localStorage.getItem(K); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==="object"){ S.tasks=p.tasks||{}; S.sys=p.sys||{}; S.step=p.step||0; } } }catch(e){}
-function save(){ try{ localStorage.setItem(K,JSON.stringify(S)); }catch(e){} }
-
-function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
-
-var FIELDS=[["herr","Herramientas","Con qué se hace"],["ent","Entrada","Qué recibe para empezar"],
-  ["proc","Proceso","Los pasos, uno por línea"],["sal","Salida","Qué tiene que producir"],
-  ["ind","Indicador","Cómo se mide si va bien"],["resp","Responsable","Quién lo hace hoy"],
-  ["frec","Frecuencia","Cada cuánto se hace"]];
-
-var cont=document.getElementById("acts");
+var bars=document.getElementById("bars"), cards=document.getElementById("cards");
 ACTS.forEach(function(a){
-  var tasks=a.tasks.map(function(t,i){
-    var k=a.id+"-"+i, on=!!S.tasks[k];
-    return '<label class="task'+(on?" done":"")+'" data-k="'+k+'"><input type="checkbox" '+(on?"checked":"")+'><span>'+esc(t)+'</span></label>';
-  }).join("");
-  var rows=FIELDS.map(function(f){
-    var k=a.id+"-"+f[0];
-    var v=(S.sys[k]!==undefined)?S.sys[k]:(a.sys[f[0]]||"");
-    return '<div class="row"><div class="k">'+f[1]+'</div><div class="v" contenteditable="true" data-k="'+k+'" data-ph="'+f[2]+'">'+esc(v)+'</div></div>';
-  }).join("");
-  var opK=a.id+"-op";
-  var opV=S.sys[opK]||"";
-  var op='<div class="row op"><div class="k">Oportunidad</div><div class="v" contenteditable="true" data-k="'+opK+'" data-ph="¿Qué falla aquí y qué se puede mejorar?">'+esc(opV)+'</div></div>';
-
-  cont.insertAdjacentHTML("beforeend",
-    '<div class="act" id="'+a.id+'">'+
-      '<div class="head"><span class="pct" id="pct-'+a.id+'">0%</span>'+
-        '<div class="pr">Prioridad '+a.pr+'</div><h3>'+esc(a.t)+'</h3>'+
-        '<p class="desc">'+esc(a.d)+'</p></div>'+
-      '<div class="body"><p class="lbl">Tareas que hace</p>'+tasks+
-        '<details class="sys"><summary>SISTEMA que maneja esta actividad</summary>'+
-          '<div class="sysbody">'+rows+op+'</div></details>'+
-      '</div></div>');
-});
-
-var bars=document.getElementById("bars");
-ACTS.forEach(function(a){
+  var h="actividad-"+a.pr+".html";
   bars.insertAdjacentHTML("beforeend",
-    '<div class="bar"><b><a href="#'+a.id+'" style="color:inherit">'+a.pr+'. '+esc(a.t)+'</a><i id="b-'+a.id+'">0%</i></b>'+
+    '<div class="bar"><b><a href="'+h+'" style="color:inherit">'+a.pr+'. '+esc(a.t)+'</a><i id="b-'+a.id+'">0%</i></b>'+
     '<div class="track"><div class="fill" id="f-'+a.id+'"></div></div></div>');
+  cards.insertAdjacentHTML("beforeend",
+    '<div class="card"><div class="pr">Prioridad '+a.pr+'</div><h3>'+esc(a.t)+'</h3>'+
+    '<p>'+esc(a.d.split(".")[0])+'.</p><a class="go" href="'+h+'">Abrir actividad →</a></div>');
 });
-
-function color(p){ return p>=80?"#36d399":(p>=50?"#ffb020":"#f87272"); }
 
 function render(){
-  var tot=0, done=0;
   ACTS.forEach(function(a){
-    var n=a.tasks.length, d=0;
-    for(var i=0;i<n;i++){ if(S.tasks[a.id+"-"+i]) d++; }
-    tot+=n; done+=d;
-    var p=n?Math.round(d*100/n):0;
-    document.getElementById("b-"+a.id).textContent=p+"%";
+    var r=actPct(a);
+    document.getElementById("b-"+a.id).textContent=r.p+"%";
     var f=document.getElementById("f-"+a.id);
-    f.style.width=p+"%"; f.style.background=color(p);
-    var pc=document.getElementById("pct-"+a.id);
-    pc.textContent=p+"%"; pc.style.color=color(p);
+    f.style.width=r.p+"%"; f.style.background=color(r.p);
   });
-  var g=tot?Math.round(done*100/tot):0;
-  document.getElementById("pctAll").textContent=g+"%";
-  var ring=document.getElementById("ring");
-  var C=2*Math.PI*86;
+  var g=globalPct(), C=2*Math.PI*86, ring=document.getElementById("ring");
   ring.setAttribute("stroke-dasharray",C);
   ring.setAttribute("stroke-dashoffset",C*(1-g/100));
   ring.setAttribute("stroke",color(g));
-  document.getElementById("pctAll").style.color=color(g);
+  var el=document.getElementById("pctAll");
+  el.textContent=g+"%"; el.style.color=color(g);
 }
+render();
 
-document.addEventListener("change",function(e){
-  var l=e.target.closest(".task"); if(!l) return;
-  var on=e.target.checked;
-  S.tasks[l.dataset.k]=on?1:0;
-  l.classList.toggle("done",on);
-  save(); render();
+var sbox=document.getElementById("steps");
+PASOS.forEach(function(p){
+  sbox.insertAdjacentHTML("beforeend",
+    '<div class="step" data-i="'+p.n+'"><div class="n">'+p.n+'</div>'+
+    '<div><b>'+esc(p.t)+'</b><small>'+esc(p.d)+'</small><em>'+esc(p.r)+'</em></div>'+
+    '<div class="mk">Pendiente</div></div>');
 });
-
-document.addEventListener("input",function(e){
-  var v=e.target.closest(".v"); if(!v) return;
-  S.sys[v.dataset.k]=v.innerText;
-  save();
-});
-
 var steps=document.querySelectorAll(".step");
-function renderSteps(){
+function renderPasos(){
   steps.forEach(function(s){
-    var i=+s.dataset.i;
+    var i=+s.dataset.i, mk=s.querySelector(".mk");
     s.classList.remove("done","now");
-    var mk=s.querySelector(".mk");
-    if(i<S.step){ s.classList.add("done"); mk.textContent="Hecho"; }
-    else if(i===S.step){ s.classList.add("now"); mk.textContent="Aquí voy"; }
+    if(i<S.paso){ s.classList.add("done"); mk.textContent="Hecho"; }
+    else if(i===S.paso){ s.classList.add("now"); mk.textContent="Aquí voy"; }
     else { mk.textContent="Pendiente"; }
   });
-  var t=document.getElementById("stepTxt");
-  t.textContent = S.step ? ("Voy en el paso "+S.step+" de 6.") : "Todavía no he marcado en qué paso voy. Toca uno.";
+  document.getElementById("pasoTxt").textContent =
+    S.paso ? ("Voy en el paso "+S.paso+" de "+PASOS.length+".") : "Todavía no he marcado en qué paso voy. Toca uno.";
 }
 steps.forEach(function(s){
   s.addEventListener("click",function(){
-    var i=+s.dataset.i;
-    S.step = (S.step===i)?0:i;
-    save(); renderSteps();
+    var i=+s.dataset.i; S.paso=(S.paso===i)?0:i; save(); renderPasos();
   });
 });
+renderPasos();
 
 document.getElementById("reset").addEventListener("click",function(){
-  if(!confirm("¿Borrar todo lo marcado y lo escrito en esta página?")) return;
-  S={tasks:{},sys:{},step:0};
+  if(!confirm("¿Borrar todo lo marcado y lo escrito en todas las páginas?")) return;
   try{ localStorage.removeItem(K); }catch(e){}
   location.reload();
 });
-
-render(); renderSteps();
 </script>
 </body>
 </html>

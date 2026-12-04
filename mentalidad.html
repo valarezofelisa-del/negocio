@@ -3,112 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi Negocio — Mentalidad y Ruta</title>
-<style>
-  :root{
-    --bg:#0c0f14; --bg2:#121722; --card:#161c28; --line:#242d3d;
-    --tx:#e8edf5; --tx2:#9aa7bd; --acc:#4ea3ff; --acc2:#36d399; --warn:#ffb020;
-    --rad:14px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--tx);
-    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--acc);text-decoration:none}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
-
-  header{padding:64px 0 40px;border-bottom:1px solid var(--line);
-    background:radial-gradient(900px 300px at 20% -10%,rgba(78,163,255,.18),transparent 70%)}
-  .kicker{color:var(--acc);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:14px}
-  h1{font-size:clamp(30px,5.2vw,50px);line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
-  .lead{color:var(--tx2);font-size:18px;max-width:70ch;margin:0}
-  .big-idea{margin-top:28px;padding:20px 22px;border-left:3px solid var(--acc2);
-    background:var(--bg2);border-radius:0 var(--rad) var(--rad) 0;font-size:17px}
-
-  nav{position:sticky;top:0;z-index:20;background:rgba(12,15,20,.92);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
-  nav a{color:var(--tx2);font-size:13px;font-weight:600;white-space:nowrap;
-    padding:7px 12px;border-radius:999px;border:1px solid transparent}
-  nav a:hover{color:var(--tx);border-color:var(--line);background:var(--bg2)}
-
-  section{padding:56px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:clamp(23px,3.4vw,32px);margin:0 0 8px;letter-spacing:-.01em}
-  .sub{color:var(--tx2);margin:0 0 30px;max-width:72ch}
-  h3{font-size:17px;margin:0 0 6px}
-
-  .grid{display:grid;gap:16px}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px}
-  .card p{margin:0;color:var(--tx2);font-size:15px}
-  .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
-    border-radius:9px;background:rgba(78,163,255,.14);color:var(--acc);
-    font-weight:800;font-size:14px;margin-bottom:12px}
-  .card.step .num{background:rgba(54,211,153,.14);color:var(--acc2)}
-  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--acc2);background:rgba(54,211,153,.1);padding:3px 9px;border-radius:999px;margin-top:12px}
-
-  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
-  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;
-    padding:9px 16px;font-size:14px;font-weight:600}
-  .flow i{color:var(--tx2);font-style:normal}
-
-  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
-  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--tx2);font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
-  td:first-child{font-weight:600;white-space:nowrap}
-  .tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
-
-  .levels{display:grid;gap:12px}
-  .lvl{display:flex;gap:16px;align-items:flex-start;background:var(--card);
-    border:1px solid var(--line);border-left:3px solid var(--line);border-radius:var(--rad);padding:18px 20px}
-  .lvl:last-child{border-left-color:var(--acc2)}
-  .lvl b{display:block;font-size:16px;margin-bottom:2px}
-  .lvl span{color:var(--tx2);font-size:15px}
-
-  .check{display:flex;gap:13px;align-items:flex-start;background:var(--card);
-    border:1px solid var(--line);border-radius:var(--rad);padding:15px 18px;cursor:pointer;margin-bottom:10px}
-  .check input{margin-top:5px;width:17px;height:17px;accent-color:var(--acc2);flex:none;cursor:pointer}
-  .check b{display:block;font-size:15px}
-  .check small{color:var(--tx2);font-size:14px}
-  .check.done b,.check.done small{opacity:.45;text-decoration:line-through}
-
-  .quote{font-size:19px;background:var(--bg2);border:1px solid var(--line);
-    border-radius:var(--rad);padding:26px;margin-top:22px}
-  .quote strong{color:var(--acc2)}
-
-  ul.plain{margin:10px 0 0;padding-left:20px;color:var(--tx2);font-size:15px}
-  ul.plain li{margin-bottom:6px}
-
-  footer{padding:40px 0 70px;color:var(--tx2);font-size:14px}
-  @media(max-width:640px){header{padding:44px 0 30px}section{padding:42px 0}}
-</style>
+<title>Mentalidad y ruta | MI OPERACIÓN</title>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header>
+<div class="ph">
   <div class="wrap">
-    <div class="kicker">Objetivo · Libertad financiera</div>
+    <div class="kicker">Mentalidad · Objetivo libertad financiera</div>
     <h1>No construyo una tienda.<br>Construyo una empresa.</h1>
     <p class="lead">Esta es mi hoja de ruta: la mentalidad, los 6 pasos y los pilares que tengo que tener presentes todos los días para pasar de vender pedidos a dirigir una organización rentable, sistematizada y escalable.</p>
     <div class="big-idea">El dinero es el <b>resultado</b> de crear valor, conseguir clientes, operar bien y construir algo que pueda crecer. No construyo una empresa para vender productos: construyo una empresa capaz de <b>encontrar problemas, elegir soluciones y llevarlas al mercado una y otra vez</b>.</div>
   </div>
-</header>
+</div>
 
-<nav><div class="wrap">
-  <a href="#mentalidad">Mentalidad</a>
-  <a href="#pasos">Los 6 pasos</a>
-  <a href="#ruta">Mi ruta ahora</a>
-  <a href="#pilares">8 pilares</a>
-  <a href="#etapas">Etapas</a>
-  <a href="#preguntas">Preguntas clave</a>
-  <a href="#mejoras">Dónde mejorar</a>
-  <a href="#estudiar">Qué estudiar</a>
-  <a href="#objetivos">Mis objetivos</a>
-</div></nav>
+
 
 <section id="mentalidad">
   <div class="wrap">
@@ -333,5 +242,8 @@
   });
 })();
 </script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>navbar("mentalidad.html");</script>
 </body>
 </html>

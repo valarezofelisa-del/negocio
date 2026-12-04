@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colores | MI OPERACIÓN</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="ph"><div class="wrap">
+  <div class="kicker">Apariencia</div>
+  <h1>Colores</h1>
+  <p class="lead">Elijo el fondo y el color principal. El cambio se aplica al instante y se guarda para todas las páginas del panel.</p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <h2>Fondo</h2>
+    <p class="sub">Cómo se ve la base de todas las páginas.</p>
+    <div class="swatches" id="fondos"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Color principal</h2>
+    <p class="sub">El acento: títulos de sección, enlaces, bordes activos y los cables.</p>
+    <div class="swatches" id="acentos"></div>
+
+    <h3 style="margin-top:32px">Color propio</h3>
+    <p class="sub" style="margin-bottom:12px">Si quiero uno que no está en la lista.</p>
+    <input type="color" id="pick" style="width:70px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer">
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cómo queda</h2>
+    <p class="sub">Vista rápida con los colores elegidos.</p>
+    <div class="panel" style="grid-template-columns:1fr">
+      <div>
+        <div class="pr">Prioridad 1</div>
+        <h3>Investigación y selección de productos</h3>
+        <p class="sub" style="margin:6px 0 14px">Así se ven las tarjetas y las barras con este color.</p>
+        <div class="bar"><b>Ejemplo <i>72%</i></b><div class="track"><div class="fill" style="width:72%;background:var(--warn)"></div></div></div>
+        <div class="prev">
+          <span class="chip" style="background:var(--acc-s);color:var(--acc)">Acento</span>
+          <span class="chip" style="background:rgba(54,211,153,.12);color:var(--ok)">Bien</span>
+          <span class="chip" style="background:rgba(255,176,32,.12);color:var(--warn)">Atención</span>
+          <span class="chip" style="background:rgba(248,114,114,.12);color:var(--bad)">Problema</span>
+        </div>
+        <p style="margin-top:16px"><button class="btn">Botón principal</button> <button class="btn ghost">Secundario</button></p>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:18px"><button class="btn ghost" id="def">Volver a los colores de fábrica</button></p>
+  </div>
+</section>
+
+<footer><div class="wrap"><a href="index.html">← Volver al inicio</a></div></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+navbar("colores.html");
+
+var fb=document.getElementById("fondos"), ab=document.getElementById("acentos");
+function paint(){
+  fb.innerHTML=FONDOS.map(function(f){
+    var on=(S.tema.fondo||"oscuro")===f.k;
+    var bgs={oscuro:"#0b0e13",medianoche:"#070a12",carbon:"#111213",claro:"#f6f8fc"};
+    return '<div class="sw'+(on?" on":"")+'" data-f="'+f.k+'">'+
+      '<div class="dot" style="background:'+bgs[f.k]+';border:1px solid var(--line)"></div>'+
+      '<b>'+f.n+'</b><small>'+f.d+'</small></div>';
+  }).join("");
+  ab.innerHTML=ACENTOS.map(function(a){
+    var on=S.tema.acc.toLowerCase()===a.k.toLowerCase();
+    return '<div class="sw'+(on?" on":"")+'" data-a="'+a.k+'">'+
+      '<div class="dot" style="background:'+a.k+'"></div><b>'+a.n+'</b><small>'+a.k+'</small></div>';
+  }).join("");
+  document.getElementById("pick").value=S.tema.acc;
+}
+paint();
+
+document.addEventListener("click",function(e){
+  var f=e.target.closest("[data-f]");
+  if(f){ S.tema.fondo=f.dataset.f; save(); applyTheme(); paint(); return; }
+  var a=e.target.closest("[data-a]");
+  if(a){ S.tema.acc=a.dataset.a; save(); applyTheme(); paint(); }
+});
+document.getElementById("pick").addEventListener("input",function(e){
+  S.tema.acc=e.target.value; save(); applyTheme(); paint();
+});
+document.getElementById("def").addEventListener("click",function(){
+  S.tema={acc:"#4ea3ff",fondo:"oscuro"}; save(); applyTheme(); paint();
+});
+</script>
+</body>
+</html>

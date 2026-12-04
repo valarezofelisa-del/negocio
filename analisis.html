@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis | MI OPERACIÓN</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="ph"><div class="wrap">
+  <div class="kicker">Cómo mejorar cada sistema</div>
+  <h1>Análisis</h1>
+  <p class="lead">Esta es la forma de analizar cada actividad: seis elementos, unas preguntas por área y un ejemplo completo de cómo se pasa de un problema a una oportunidad de mejora.</p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <h2>Los 6 elementos que debo analizar</h2>
+    <p class="sub">Son los mismos que aparecen dentro de cada sistema, en el general de la actividad y en el de cada tarea.</p>
+    <div class="grid g2" id="elems"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Qué investigar en cada área</h2>
+    <p class="sub">Las preguntas concretas para mi negocio. Las respuestas se escriben dentro del sistema de cada actividad.</p>
+    <div class="tbl"><table>
+      <tr><th>Área</th><th>Qué debo investigar</th><th></th></tr>
+      <tr><td>Productos</td><td>¿Cómo selecciono productos? ¿Qué tan acertada es mi investigación? ¿Qué proveedores fallan?</td><td><a href="actividad-1.html">Ir →</a></td></tr>
+      <tr><td>Publicidad</td><td>¿Cómo creo anuncios? ¿Qué campañas funcionan? ¿Qué limita la adquisición de clientes?</td><td><a href="actividad-2.html">Ir →</a></td></tr>
+      <tr><td>Ventas</td><td>¿Cuántos prospectos se convierten en compradores? ¿Dónde pierdo ventas?</td><td><a href="actividad-3.html">Ir →</a></td></tr>
+      <tr><td>Operaciones</td><td>¿Cuántos pedidos se entregan? ¿Qué novedades aparecen? ¿Dónde ocurren los errores?</td><td><a href="actividad-4.html">Ir →</a></td></tr>
+      <tr><td>Finanzas y estrategia</td><td>¿Conozco la rentabilidad real? ¿Cómo asigno el capital? ¿Qué oportunidades de crecimiento tengo?</td><td><a href="actividad-5.html">Ir →</a></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ejemplo completo</h2>
+    <p class="sub">Así se ve un análisis terminado, de principio a fin.</p>
+    <div class="grid g3">
+      <div class="card" style="border-left:3px solid var(--bad)">
+        <div class="pr" style="color:var(--bad);background:rgba(248,114,114,.12)">Problema</div>
+        <h3>Baja tasa de entrega</h3>
+        <p>Muchos pedidos no llegan a sus destinatarios.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--warn)">
+        <div class="pr" style="color:var(--warn);background:rgba(255,176,32,.12)">Causas</div>
+        <ul class="plain" style="margin-top:0">
+          <li>Clientes que no contestan</li>
+          <li>Direcciones incorrectas</li>
+          <li>Pedidos que se confirman sin suficiente verificación</li>
+          <li>Problemas de transporte</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--ok)">
+        <div class="pr" style="color:var(--ok);background:rgba(54,211,153,.12)">Oportunidades</div>
+        <ul class="plain" style="margin-top:0">
+          <li>Mejorar la confirmación de pedidos</li>
+          <li>Verificar los datos antes del despacho</li>
+          <li>Hacer seguimiento a las guías</li>
+          <li>Crear procedimientos para gestionar novedades</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote">El orden siempre es el mismo: <strong>problema → causas → oportunidades de mejora</strong>. Si salto de un problema directo a una solución sin buscar las causas, estoy adivinando.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Mi análisis abierto</h2>
+    <p class="sub">Lo que voy encontrando mientras reviso las actividades. Aquí anoto el problema, la causa y la oportunidad, y agrego los cables que necesite.</p>
+    <div id="libre"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><a href="index.html">← Volver al inicio</a></div></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+navbar("analisis.html");
+var COLS=["b1","b2","b3","b4","b5","b6"];
+document.getElementById("elems").innerHTML=ELEM.map(function(e,i){
+  return '<div class="card" style="border-left:3px solid var(--'+(i<3?'acc':'ok')+')">'+
+    '<div class="num">'+(i+1)+'</div><h3>'+esc(e.n)+'</h3><p>'+esc(e.q)+'</p></div>';
+}).join("");
+document.getElementById("libre").innerHTML=sysHTML("analisis.libre","MI ANÁLISIS · los 6 elementos del negocio completo",true);
+wireSystems();
+</script>
+</body>
+</html>

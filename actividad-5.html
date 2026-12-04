@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis financiero, estrategia y crecimiento | MI OPERACIÓN</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="ph"><div class="wrap">
+  <div class="kicker">Prioridad 5 · Actividad 5 de 5</div>
+  <h1 id="ttl"></h1>
+  <p class="lead" id="desc"></p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <h2>Cómo va esta actividad</h2>
+    <p class="sub">Marco cada tarea que se está haciendo correctamente. Este porcentaje alimenta el medidor del inicio.</p>
+    <div class="panel" style="grid-template-columns:150px 1fr">
+      <div class="gauge" style="width:140px;height:140px">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#1d2635" stroke-width="12" opacity=".5"/>
+          <circle id="ring" cx="70" cy="70" r="60" fill="none" stroke="#36d399" stroke-width="12"
+            stroke-linecap="round" style="transition:stroke-dashoffset .5s ease,stroke .5s ease"/>
+        </svg>
+        <div class="val"><b id="pct" style="font-size:30px">0%</b><span>Actividad</span></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:6px">La pregunta que tengo que responder aquí</h3>
+        <p class="sub" style="margin:0" id="preg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Sistema general de la actividad</h2>
+    <p class="sub">Los 6 elementos que tengo que analizar de esta actividad completa. Abajo puedo ir agregando cables de contexto con lo que vaya descubriendo.</p>
+    <div id="general"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Tareas y su sistema</h2>
+    <p class="sub">Cada tarea tiene su propio sistema desplegable, con los mismos 6 elementos. Así analizo tarea por tarea sin cargar la página.</p>
+    <div id="tareas"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><a href="index.html">← Volver al inicio</a> · <a href="analisis.html">Cómo hacer el análisis →</a></div></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+navbar("actividad-5.html");
+var A=ACTS[4];
+document.title=A.t+" | MI OPERACIÓN";
+document.getElementById("ttl").textContent=A.t;
+document.getElementById("desc").textContent=A.d;
+document.getElementById("preg").textContent=A.preg;
+
+document.getElementById("general").innerHTML=sysHTML(A.id+".general","SISTEMA GENERAL · los 6 elementos",true);
+
+var box=document.getElementById("tareas");
+A.tasks.forEach(function(t,i){
+  var k=A.id+"-"+i, on=!!S.tasks[k];
+  box.insertAdjacentHTML("beforeend",
+    '<div class="task'+(on?" done":"")+'" data-k="'+k+'">'+
+      '<label class="tl"><input type="checkbox" '+(on?"checked":"")+'><span>'+esc(t)+'</span></label>'+
+      sysHTML(A.id+".t"+i,"SISTEMA de esta tarea",false)+
+    '</div>');
+});
+
+function render(){
+  var r=actPct(A), C=2*Math.PI*60, ring=document.getElementById("ring");
+  ring.setAttribute("stroke-dasharray",C);
+  ring.setAttribute("stroke-dashoffset",C*(1-r.p/100));
+  ring.setAttribute("stroke",color(r.p));
+  var el=document.getElementById("pct");
+  el.textContent=r.p+"%"; el.style.color=color(r.p);
+}
+render();
+
+document.addEventListener("change",function(e){
+  if(e.target.type!=="checkbox") return;
+  var d=e.target.closest(".task"); if(!d) return;
+  S.tasks[d.dataset.k]=e.target.checked?1:0;
+  d.classList.toggle("done",e.target.checked);
+  save(); render();
+});
+
+wireSystems();
+</script>
+</body>
+</html>
