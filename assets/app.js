@@ -146,7 +146,14 @@ function globalPct(){
   var t=0,d=0; ACTS.forEach(function(a){ var r=actPct(a); t+=r.n; d+=r.d; });
   return t?Math.round(d*100/t):0;
 }
+function segCount(n){
+  var w=(window.innerWidth||1200);
+  if(w<520) return Math.max(8,Math.round(n*0.5));
+  if(w<900) return Math.max(10,Math.round(n*0.7));
+  return n;
+}
 function segsHTML(n,cls){
+  n=segCount(n);
   var s='<div class="segs'+(cls?" "+cls:"")+'" aria-hidden="true">';
   for(var i=0;i<n;i++) s+="<i></i>";
   return s+"</div>";

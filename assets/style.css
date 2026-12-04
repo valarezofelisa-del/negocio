@@ -121,9 +121,10 @@ h3{font-size:16px;margin:0 0 6px;font-weight:650;letter-spacing:-.015em}
 .row .nm{font-size:14.5px;font-weight:550;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .pc{text-align:right;font-weight:700;font-size:14.5px}
 .row .ch{color:var(--tx3);font-size:13px;text-align:right}
-@media(max-width:720px){
-  .row{grid-template-columns:20px minmax(0,1fr) 48px;grid-template-areas:"i n p" ". m m";row-gap:7px}
-  .row .ix{grid-area:i}.row .nm{grid-area:n}.row .pc{grid-area:p}.row .segs{grid-area:m}.row .ch{display:none}
+@media(max-width:760px){
+  .row{grid-template-columns:20px minmax(0,1fr) 48px;gap:10px;padding:14px 2px}
+  .row .nm{white-space:normal;overflow:visible;line-height:1.35;font-size:15px}
+  .row .segs,.row .ch{display:none}
 }
 
 /* ============ pendientes ============ */
@@ -285,3 +286,44 @@ footer{padding:26px 0 60px;color:var(--tx3);font-size:13.5px}
 
 .big-idea{margin-top:22px;padding:18px 20px;border-left:3px solid var(--ok);background:var(--panel);
   border-radius:0 var(--rm) var(--rm) 0;font-size:15.5px;max-width:66ch}
+
+
+/* ---- celular ---- */
+@media(max-width:760px){
+  .ph{padding:26px 0 22px}
+  h1{font-size:clamp(26px,7.5vw,34px)}
+  .lead{font-size:15px}
+  .ph .inner{gap:14px}
+  .ph .big{font-size:44px;margin-top:2px}
+  section{padding:28px 0}
+  h2{font-size:20px}
+  .sub{margin-bottom:18px;font-size:14.5px}
+  .console{padding:18px}
+  .readout .big{font-size:52px}
+  .segs{height:24px;gap:2px;margin-top:14px}
+  .rows{margin-top:16px}
+  .pend .p{padding:13px 14px;gap:10px}
+  .pend .p .tt{font-size:14.5px;line-height:1.35}
+  .pend .p .ar{display:none}
+  td:first-child{white-space:normal}
+  th,td{padding:11px 12px;font-size:13.8px}
+  .seq .s{padding-left:24px}
+  .seq .s p{font-size:13.6px}
+  .tl{padding:13px 14px;gap:11px}
+  .tl .tt{font-size:14.6px;line-height:1.35}
+  .task .sysw{padding:0 10px 12px}
+  .pane,.cablebox{padding-left:12px;padding-right:12px}
+  .syshead{padding:12px 13px;gap:9px}
+  .syshead .mini{display:none}
+  .tabs button{padding:10px 12px;font-size:12.6px}
+  .opts{grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:8px}
+  .opt{padding:12px}
+  .quote{font-size:15.5px;padding:16px 18px}
+  .lvl{flex-direction:column;gap:3px}
+  .lvl b{width:auto}
+}
+@media(max-width:420px){
+  .readout .big{font-size:46px}
+  .readout{gap:12px}
+  .inner{padding:0 15px}
+}
